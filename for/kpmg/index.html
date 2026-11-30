@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>For KPMG: how I would run AI product operations | Richard J. Valeo</title>
+<meta name="description" content="A working week for four AI security pods, and the one-page report leadership would get from it. By Richard J. Valeo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230a0a0c%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%238f9dff%27/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/bg.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:BG;src:url(../../assets/fonts/bg.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:IT;src:url(../../assets/fonts/it.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#0a0a0c;--surf:#141417;--line:#26262c;--paper:#f2f0e9;--muted:#a3a29b;--acc:#8f9dff;--warn:#f0b35a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:IT,system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.w{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:BG,IT,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1;font-stretch:88%}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:15.5px;color:var(--muted);gap:16px;flex-wrap:wrap}
+.top b{font-family:BG;font-size:19px;color:var(--paper);display:flex;align-items:center;gap:10px}
+.top b i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:block}
+.hero{padding:56px 0 34px;max-width:900px}
+.hero p.for{color:var(--acc);font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(40px,6vw,78px)}
+.hero p.lede{margin-top:22px;font-size:20px;color:var(--muted);max-width:70ch}
+.hero p.lede b{color:var(--paper);font-weight:600}
+section{padding:46px 0;border-top:1px solid var(--line)}
+section>h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:10px}
+section>p.sub{color:var(--muted);max-width:72ch;margin-bottom:26px}
+/* the week */
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.day{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:230px;display:flex;flex-direction:column;gap:10px}
+.day h3{font-size:20px}
+.slot{border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.35;background:#1c1c21}
+.slot b{display:block;font-weight:650}
+.slot span{color:var(--muted);font-size:14px}
+.slot.key{background:#20233a;box-shadow:inset 3px 0 0 var(--acc)}
+.slot.out{background:#2a2316;box-shadow:inset 3px 0 0 var(--warn)}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:14.5px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+/* pods */
+.pods{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}
+.podlist{display:flex;flex-direction:column;gap:8px}
+.podlist button{font:inherit;color:var(--paper);text-align:left;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+.podlist button[aria-selected="true"]{border-color:var(--acc);background:#1a1c2e}
+.podlist button small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.podpanel{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px}
+.podpanel h3{font-size:24px;margin-bottom:12px}
+.podpanel ul{margin:0 0 0 18px;display:grid;gap:8px}
+.podpanel p.note{margin-top:16px;color:var(--muted);font-size:15px}
+/* report */
+.report{background:var(--paper);color:#17171a;border-radius:16px;padding:30px 32px;max-width:900px}
+.report h3{font-size:26px;margin-bottom:4px}
+.report p.meta{color:#5d5c57;font-size:15px;margin-bottom:18px}
+.report table{width:100%;border-collapse:collapse;font-size:15.5px}
+.report th,.report td{text-align:left;padding:10px 10px 10px 0;border-top:1px solid #d6d3c8;vertical-align:top}
+.report th{font-weight:650;width:150px}
+.st{font-weight:650}.st.ok{color:#1d6b3e}.st.wt{color:#8a5a00}.st.bl{color:#a12a22}
+.report h4{font-family:BG;font-size:18px;margin:22px 0 6px}
+.report ul{margin-left:18px;display:grid;gap:6px;font-size:15.5px}
+.tag{display:inline-block;margin-bottom:14px;font-size:14px;color:#5d5c57;border:1px dashed #b9b6ab;border-radius:999px;padding:4px 12px}
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof div{padding:22px 18px 22px 0}.proof div+div{padding-left:22px;border-left:1px solid var(--line)}
+.proof b{font-family:BG;font-size:clamp(30px,3.4vw,46px);display:block;line-height:1}
+.proof span{color:var(--muted);font-size:15px;display:block;margin-top:8px}
+.plain{max-width:74ch;display:grid;gap:14px}
+.plain b{font-weight:650}
+.btn{display:inline-block;background:var(--acc);color:#0a0a0c;font-weight:650;text-decoration:none;border-radius:999px;padding:15px 26px}
+.btn.ghost{background:none;color:var(--paper);box-shadow:inset 0 0 0 1px #3a3a42}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+footer{padding:34px 0 60px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:900px){.week{grid-template-columns:1fr 1fr}.pods{grid-template-columns:1fr}.proof{grid-template-columns:1fr 1fr}.proof div+div{border-left:0;padding-left:0}.report{padding:22px}}
+@media(max-width:560px){.week{grid-template-columns:1fr}.report th{width:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="top"><b><i></i>Richard J. Valeo</b><span>Georgetown, Colorado &nbsp;|&nbsp; <a href="mailto:rjvaleo@gmail.com">rjvaleo@gmail.com</a> &nbsp;|&nbsp; 917-664-1750</span></header>
+
+<div class="hero">
+<p class="for">For the KPMG Enterprise Security Services hiring team</p>
+<h1>Four AI security pods. One week that runs the same every week.</h1>
+<p class="lede">The posting for Manager, Cyber Strategy &amp; AI Product Operations asks for governance, an operating rhythm and executive reporting across four pods. <b>This page is how I would set that up.</b> It is the same approach I use today across ten vendor teams.</p>
+</div>
+
+<section aria-labelledby="h-week">
+<h2 id="h-week">The working week</h2>
+<p class="sub">A rhythm only works if people can predict it. Every meeting below has one job, and every one ends with something written down.</p>
+<div class="week">
+ <div class="day"><h3>Monday</h3>
+  <div class="slot key"><b>Pod leads, 30 minutes</b><span>Each lead: what moved, what is stuck, what they need from another pod.</span></div>
+  <div class="slot"><b>Dependency list updated</b><span>One list for all four pods. Each line has an owner and a date.</span></div></div>
+ <div class="day"><h3>Tuesday</h3>
+  <div class="slot"><b>Time with one pod</b><span>I sit in on a different pod each week to see the work, not the status.</span></div>
+  <div class="slot"><b>Blockers chased</b><span>Anything stuck more than a week gets a named person and a deadline.</span></div></div>
+ <div class="day"><h3>Wednesday</h3>
+  <div class="slot key"><b>Decisions meeting, 30 minutes</b><span>Only items that need Cyber leadership. Each arrives with options and a recommendation.</span></div></div>
+ <div class="day"><h3>Thursday</h3>
+  <div class="slot"><b>Risk and technology partners</b><span>Risk, business and Global teams hear what is coming before it lands on them.</span></div>
+  <div class="slot"><b>Metrics refreshed</b><span>Milestones, adoption, open risks. Pulled from the tracker, not typed by hand.</span></div></div>
+ <div class="day"><h3>Friday</h3>
+  <div class="slot out"><b>One-page report to leadership</b><span>Out by noon. A sample is further down this page.</span></div>
+  <div class="slot"><b>Next week set</b><span>Priorities confirmed with pod leads before the weekend.</span></div></div>
+</div>
+<div class="legend"><span><i style="background:#8f9dff"></i>Standing meeting</span><span><i style="background:#f0b35a"></i>What leadership receives</span></div>
+</section>
+
+<section aria-labelledby="h-pods">
+<h2 id="h-pods">What I would ask each pod in week one</h2>
+<p class="sub">I don't know yet how your four pods are divided, so the names below are placeholders. The questions are the ones I would bring to any of them.</p>
+<div class="pods">
+ <div class="podlist" role="tablist" aria-label="Pods">
+  <button role="tab" aria-selected="true" data-p="0">Pod A<small>Placeholder name</small></button>
+  <button role="tab" aria-selected="false" data-p="1">Pod B<small>Placeholder name</small></button>
+  <button role="tab" aria-selected="false" data-p="2">Pod C<small>Placeholder name</small></button>
+  <button role="tab" aria-selected="false" data-p="3">Pod D<small>Placeholder name</small></button>
+ </div>
+ <div class="podpanel" role="tabpanel" id="panel" aria-live="polite"></div>
+</div>
+</section>
+
+<section aria-labelledby="h-report">
+<h2 id="h-report">The Friday report</h2>
+<p class="sub">One page. A leader should be able to read it in two minutes and know what they need to decide.</p>
+<div class="report">
+ <span class="tag">Example only. The data here is made up to show the format.</span>
+ <h3>AI Security: weekly status</h3>
+ <p class="meta">Week ending Friday. Prepared by Richard Valeo.</p>
+ <table>
+  <tr><th>Pod A</th><td><span class="st ok">On track.</span> Milestone 2 delivered Tuesday. Next: pilot with the first business unit.</td></tr>
+  <tr><th>Pod B</th><td><span class="st wt">Waiting.</span> Needs a decision on tooling by the 14th (see Decisions).</td></tr>
+  <tr><th>Pod C</th><td><span class="st ok">On track.</span> Two weeks ahead on policy review.</td></tr>
+  <tr><th>Pod D</th><td><span class="st bl">Blocked.</span> Depends on Pod B's decision. Slips one week for every week that waits.</td></tr>
+ </table>
+ <h4>Decisions needed from leadership</h4>
+ <ul><li>Tooling choice for Pod B. Two options attached, with cost and risk for each. My recommendation: option 1.</li></ul>
+ <h4>Risks</h4>
+ <ul><li>Pod B and Pod D share one engineer. If both peak in the same week, one of them waits.</li></ul>
+ <h4>Asked and answered this week</h4>
+ <ul><li>Does the pilot need legal review? Yes. Booked for the 9th.</li></ul>
+</div>
+</section>
+
+<section aria-labelledby="h-proof">
+<h2 id="h-proof">Where I have done this</h2>
+<p class="sub">Today I own release planning on a fixed-date program with ten vendor teams. These are real numbers from that program.</p>
+<div class="proof">
+ <div><b>10</b><span>vendor teams on one plan and one cadence</span></div>
+ <div><b>3,501</b><span>requirements mapped to the plan</span></div>
+ <div><b>74 of 74</b><span>committed requirements accepted in the first increment</span></div>
+ <div><b>Same day</b><span>executive read-outs after each working session</span></div>
+</div>
+</section>
+
+<section aria-labelledby="h-ai">
+<h2 id="h-ai">On the AI and security side</h2>
+<div class="plain">
+<p>I am not a cybersecurity specialist. What I bring is hands-on experience building AI into a product with the controls in place.</p>
+<p>I am Lead Developer on the platform my program runs on. <b>Claude runs inside it behind a gateway</b> that logs who asked, for which feature, and what it cost. <b>Access is role-based per client.</b> The AI answers only from what that user is permitted to see, and it cites the passages it used. I wrote the rules the AI agents work inside: scope, guardrails, when to escalate, and tests as the gate.</p>
+<p>Earlier I ran SOX and segregation-of-duties controls on programs in banking and retail, where the workflow itself blocked self-approved changes.</p>
+</div>
+<div class="cta"><a class="btn" href="mailto:rjvaleo@gmail.com?subject=KPMG%20Cyber%20Strategy%20%26%20AI%20Product%20Operations">Email me</a><a class="btn ghost" href="https://thedigitalpolymath.com/">See my work</a><a class="btn ghost" href="https://www.linkedin.com/in/rjvaleo">LinkedIn</a></div>
+</section>
+
+<footer>Richard J. Valeo. Made for the KPMG hiring team. Not affiliated with KPMG.</footer>
+</div>
+<script>
+const Q=[
+ ["What does done look like for this pod this quarter, in one sentence?","Who outside the pod are you waiting on right now?","Which decision would speed you up the most if it were made this week?","What do you report today, to whom, and does anyone read it?"],
+ ["What is the one milestone leadership cares about most?","Where do your priorities collide with another pod's?","What work are you doing that nobody asked for but somebody needs?","What would you stop doing if you could?"],
+ ["Which risk are you carrying that is not written down anywhere?","What do the business teams misunderstand about your work?","How do you know a control is working once it ships?","What slowed you down most last month?"],
+ ["Which of your dependencies has no owner?","What is your team short of: people, access, or decisions?","What should the weekly report say about you that it does not say today?","If we met again in 30 days, what would you want to be different?"]];
+const tabs=[...document.querySelectorAll('.podlist button')],panel=document.getElementById('panel');
+function show(i){tabs.forEach((t,n)=>t.setAttribute('aria-selected',n===i));panel.innerHTML='<h3>'+tabs[i].firstChild.textContent+': first conversation</h3><ul>'+Q[i].map(q=>'<li>'+q+'</li>').join('')+'</ul><p class="note">The answers go into one shared list of dependencies, decisions and risks. That list is what the Monday and Wednesday meetings run from.</p>'}
+tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));show(0);
+</script>
+</body>
+</html>

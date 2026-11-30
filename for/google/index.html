@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>For Google Global Server Operations: reading a delivery's critical path | Richard J. Valeo</title>
+<meta name="description" content="A delivery health view, a critical path you can click through, and a worked root-cause example. By Richard J. Valeo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230a0a0c%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%238f9dff%27/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/bg.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:BG;src:url(../../assets/fonts/bg.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:IT;src:url(../../assets/fonts/it.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#0b0d12;--surf:#12151d;--line:#232836;--paper:#eef0f4;--muted:#9aa1b2;--acc:#8f9dff;--ok:#5fd08f;--wt:#f0b35a;--bl:#ff7a6b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:IT,system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.w{max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:BG,IT,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1;font-stretch:88%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 0;font-size:15.5px;color:var(--muted)}
+.top b{font-family:BG;font-size:19px;color:var(--paper);display:flex;align-items:center;gap:10px}
+.top b i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:block}
+.hero{padding:50px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.hero .for{color:var(--acc);font-weight:600;margin-bottom:16px}
+.hero h1{font-size:clamp(38px,5.2vw,68px)}
+.hero p{color:var(--muted);font-size:19px}
+.hero p b{color:var(--paper);font-weight:600}
+section{padding:42px 0;border-top:1px solid var(--line)}
+section>h2{font-size:clamp(27px,3.2vw,40px);margin-bottom:10px}
+section>p.sub{color:var(--muted);max-width:74ch;margin-bottom:24px}
+.tag{display:inline-block;margin-bottom:16px;font-size:14px;color:var(--muted);border:1px dashed #3b4256;border-radius:999px;padding:4px 12px}
+/* path */
+.board{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;grid-template-columns:1.35fr .65fr;gap:22px}
+svg{width:100%;height:auto;display:block}
+.node{cursor:pointer}
+.node rect{fill:#181c27;stroke:#313850;stroke-width:1.5}
+.node text{fill:var(--paper);font-family:IT,sans-serif;font-size:14.5px}
+.node text.s{fill:var(--muted);font-size:12.5px}
+.node.ok rect{stroke:var(--ok)}.node.wt rect{stroke:var(--wt)}.node.bl rect{stroke:var(--bl);fill:#2a1a1b}
+.node[aria-pressed="true"] rect{stroke-width:3.5}
+.edge{stroke:#3b4256;stroke-width:2;fill:none}
+.edge.hot{stroke:var(--bl);stroke-dasharray:6 5}
+.detail h3{font-size:22px;margin-bottom:4px}
+.detail p.state{font-weight:650;margin-bottom:12px}
+.detail p.state.ok{color:var(--ok)}.detail p.state.wt{color:var(--wt)}.detail p.state.bl{color:var(--bl)}
+.detail dl{display:grid;gap:10px}
+.detail dt{color:var(--muted);font-size:14.5px}
+.detail dd{margin:0}
+/* scorecard */
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:12px 14px 12px 0;border-top:1px solid var(--line);vertical-align:top}
+thead th{color:var(--muted);font-weight:500;border-top:0}
+td.s{font-weight:650;white-space:nowrap}
+td.s.ok{color:var(--ok)}td.s.wt{color:var(--wt)}td.s.bl{color:var(--bl)}
+.scroll{overflow-x:auto}
+/* rcca */
+.rcca{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rcca div{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px}
+.rcca h3{font-size:18px;margin-bottom:8px;color:var(--acc)}
+.rcca p{font-size:15.5px}
+.rcca b{font-family:BG;font-size:30px;display:block;line-height:1.05;margin-bottom:6px}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof div{padding:22px 18px 22px 0}.proof div+div{padding-left:22px;border-left:1px solid var(--line)}
+.proof b{font-family:BG;font-size:clamp(30px,3.4vw,46px);display:block;line-height:1}
+.proof span{color:var(--muted);font-size:15px;display:block;margin-top:8px}
+.plain{max-width:74ch;display:grid;gap:14px;margin-top:24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;background:var(--acc);color:#0a0a0c;font-weight:650;text-decoration:none;border-radius:999px;padding:15px 26px}
+.btn.ghost{background:none;color:var(--paper);box-shadow:inset 0 0 0 1px #3b4256}
+footer{padding:34px 0 60px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:920px){.hero,.board{grid-template-columns:1fr}.rcca,.proof{grid-template-columns:1fr 1fr}.proof div+div{border-left:0;padding-left:0}}
+@media(max-width:560px){.rcca{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="top"><b><i></i>Richard J. Valeo</b><span>Georgetown, Colorado &nbsp;|&nbsp; <a href="mailto:rjvaleo@gmail.com">rjvaleo@gmail.com</a> &nbsp;|&nbsp; 917-664-1750</span></header>
+
+<div class="hero">
+<div><p class="for">For the Global Server Operations hiring team at Google</p>
+<h1>A delivery is late long before the date slips. Here is how I see it coming.</h1></div>
+<p>The Technical Program Manager posting asks for weekly schedule reviews, a monthly executive health summary, and someone who clears the critical path. <b>This page shows how I read a delivery,</b> with an example you can click through and one real root-cause fix from my own work.</p>
+</div>
+
+<section aria-labelledby="h-path">
+<h2 id="h-path">One delivery, and where it is stuck</h2>
+<p class="sub">I have not delivered data center networks, so the steps below are a simplified stand-in. The method is what I want you to see: every step has an owner, a date and a state, and the one that is stuck is obvious. Select a step.</p>
+<div class="board">
+ <div>
+  <span class="tag">Example only. The delivery and its data are made up.</span>
+  <svg viewBox="0 0 760 330" role="group" aria-label="Critical path of an example delivery">
+   <path class="edge" d="M150 60 H210"/><path class="edge" d="M360 60 H420"/><path class="edge hot" d="M495 90 V150"/>
+   <path class="edge hot" d="M420 180 H360"/><path class="edge" d="M285 210 V255"/>
+   <g class="node ok" tabindex="0" role="button" aria-pressed="false" data-n="0"><rect x="0" y="30" width="150" height="60" rx="10"/><text x="14" y="56">Capacity forecast</text><text class="s" x="14" y="76">Done</text></g>
+   <g class="node ok" tabindex="0" role="button" aria-pressed="false" data-n="1"><rect x="210" y="30" width="150" height="60" rx="10"/><text x="224" y="56">Site ready</text><text class="s" x="224" y="76">Done</text></g>
+   <g class="node bl" tabindex="0" role="button" aria-pressed="true" data-n="2"><rect x="420" y="30" width="150" height="60" rx="10"/><text x="434" y="56">Hardware staged</text><text class="s" x="434" y="76">Blocked, 9 days</text></g>
+   <g class="node wt" tabindex="0" role="button" aria-pressed="false" data-n="3"><rect x="420" y="150" width="150" height="60" rx="10"/><text x="434" y="176">Network install</text><text class="s" x="434" y="196">Waiting</text></g>
+   <g class="node wt" tabindex="0" role="button" aria-pressed="false" data-n="4"><rect x="210" y="150" width="150" height="60" rx="10"/><text x="224" y="176">Validation</text><text class="s" x="224" y="196">Waiting</text></g>
+   <g class="node wt" tabindex="0" role="button" aria-pressed="false" data-n="5"><rect x="210" y="255" width="150" height="60" rx="10"/><text x="224" y="281">Handover</text><text class="s" x="224" y="301">At risk</text></g>
+  </svg>
+ </div>
+ <div class="detail" id="detail" aria-live="polite"></div>
+</div>
+</section>
+
+<section aria-labelledby="h-score">
+<h2 id="h-score">The monthly health summary</h2>
+<p class="sub">One table an executive can read in a minute. Status is always a word and a reason, never just a color.</p>
+<span class="tag">Example only. The data is made up to show the format.</span>
+<div class="scroll"><table>
+ <thead><tr><th>Delivery</th><th>Status</th><th>Why</th><th>What I need</th></tr></thead>
+ <tbody>
+  <tr><td>Site A, cluster 1</td><td class="s ok">On track</td><td>All milestones met this month.</td><td>Nothing.</td></tr>
+  <tr><td>Site A, cluster 2</td><td class="s bl">Blocked</td><td>Hardware staging is 9 days late. Install and validation wait on it.</td><td>A decision this week: wait for the shipment, or pull stock from Site C.</td></tr>
+  <tr><td>Site B</td><td class="s wt">At risk</td><td>Install crew is shared with Site A. If Site A slips again, Site B slips with it.</td><td>A second crew held for two weeks.</td></tr>
+  <tr><td>Site C</td><td class="s ok">On track</td><td>Two weeks ahead.</td><td>Nothing.</td></tr>
+ </tbody>
+</table></div>
+</section>
+
+<section aria-labelledby="h-rcca">
+<h2 id="h-rcca">A real root-cause fix</h2>
+<p class="sub">This one is from my own work as Lead Developer on the platform my current program runs on. It is software, not hardware, but the steps are the same ones your posting describes.</p>
+<div class="rcca">
+ <div><h3>Symptom</h3><b>4 min 24 s</b><p>The full test run took that long on every change, and people stopped waiting for it.</p></div>
+ <div><h3>Root cause</h3><p>Every change ran every test, whether or not the change touched the code those tests cover.</p></div>
+ <div><h3>Corrective action</h3><p>Change-aware selection: the pipeline works out what a change affects and runs those tests, in parallel.</p></div>
+ <div><h3>Result</h3><b>75 s</b><p>Releases now go live in about 30 seconds and roll back on their own if something fails.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="h-proof">
+<h2 id="h-proof">The program I run today</h2>
+<p class="sub">Real numbers from a fixed-date program with ten vendor teams, where I own release planning.</p>
+<div class="proof">
+ <div><b>10</b><span>vendor teams, including the AWS infrastructure workstream</span></div>
+ <div><b>3,501</b><span>requirements mapped to the plan</span></div>
+ <div><b>74 of 74</b><span>committed requirements accepted in the first increment</span></div>
+ <div><b>600+</b><span>production releases of the platform in about six weeks</span></div>
+</div>
+<div class="plain">
+<p>Two things from that program that match this role. I flagged an increment carrying nearly three times the load of the first one, before it arrived. And when the infrastructure handover with the cloud subcontractor had no clear owner, I took it: I inventoried a stale board, wrote up the four decisions the vendor was waiting on, set a date for each, and now chair that stand-up.</p>
+</div>
+<div class="cta"><a class="btn" href="mailto:rjvaleo@gmail.com?subject=Technical%20Program%20Manager%2C%20Global%20Server%20Operations">Email me</a><a class="btn ghost" href="https://thedigitalpolymath.com/">See my work</a><a class="btn ghost" href="https://www.linkedin.com/in/rjvaleo">LinkedIn</a></div>
+</section>
+
+<footer>Richard J. Valeo. Made for the Google hiring team. Not affiliated with Google.</footer>
+</div>
+<script>
+const N=[
+ {t:"Capacity forecast",s:"ok",l:"Done",o:"Capacity Planning",d:"Signed off on the planned date.",a:"Nothing needed."},
+ {t:"Site ready",s:"ok",l:"Done",o:"Site lead",d:"Power and space confirmed.",a:"Nothing needed."},
+ {t:"Hardware staged",s:"bl",l:"Blocked for 9 days",o:"Supply Chain",d:"A shipment is held. Network install and validation both wait on it, so every day here is a day on the end date.",a:"Escalated on day 3. Two options are with the director: wait for the shipment, or pull stock from another site. A decision is due Thursday."},
+ {t:"Network install",s:"wt",l:"Waiting on hardware",o:"Network Engineering",d:"Crew is booked and ready. They cannot start until staging finishes.",a:"Crew is held for one more week. After that they move to another site and this slips a month."},
+ {t:"Validation",s:"wt",l:"Waiting on install",o:"Validation lead",d:"Two days of work once install is finished.",a:"Test plan reviewed early so there is no wait when the install lands."},
+ {t:"Handover",s:"wt",l:"At risk",o:"Delivery Program Manager",d:"Currently 9 days behind the committed date.",a:"The executive summary shows the slip now, with the decision that would recover it."}];
+const nodes=[...document.querySelectorAll('.node')],det=document.getElementById('detail');
+function show(i){nodes.forEach((n,k)=>n.setAttribute('aria-pressed',k===i));const n=N[i];det.innerHTML='<h3>'+n.t+'</h3><p class="state '+n.s+'">'+n.l+'</p><dl><div><dt>Owner</dt><dd>'+n.o+'</dd></div><div><dt>What is happening</dt><dd>'+n.d+'</dd></div><div><dt>What I am doing about it</dt><dd>'+n.a+'</dd></div></dl>'}
+nodes.forEach((n,i)=>{n.addEventListener('click',()=>show(i));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}})});show(2);
+</script>
+</body>
+</html>

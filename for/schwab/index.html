@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>For DAFgiving360: a first draft of the team charter | Richard J. Valeo</title>
+<meta name="description" content="A one-page charter for the Business Acceleration Team and the path one initiative takes from idea to handoff. By Richard J. Valeo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23f2f0e9%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%232b3fbf%27/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/bg.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:BG;src:url(../../assets/fonts/bg.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:IT;src:url(../../assets/fonts/it.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--paper:#f2f0e9;--sheet:#fbfaf6;--ink:#15151a;--soft:#5b5a55;--rule:#d5d2c6;--acc:#2b3fbf;--mark:#fff1b8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:IT,system-ui,sans-serif;font-size:17.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.w{max-width:1040px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:BG,IT,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.02;font-stretch:88%}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0;border-bottom:2px solid var(--ink);font-size:15.5px}
+.top b{font-family:BG;font-size:19px}
+.hero{padding:64px 0 46px;display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:end}
+.hero h1{font-size:clamp(40px,5.6vw,72px)}
+.hero h1 mark{background:var(--mark);color:inherit;padding:0 .12em}
+.hero p{color:var(--soft);font-size:19px}
+.hero p b{color:var(--ink);font-weight:650}
+.who{font-weight:650;color:var(--acc);margin-bottom:16px}
+section{padding:44px 0;border-top:1px solid var(--rule)}
+section>h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+section>p.sub{color:var(--soft);max-width:70ch;margin-bottom:26px}
+/* charter sheet */
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;box-shadow:0 1px 0 #fff inset,0 18px 40px -28px rgba(20,20,30,.45);padding:40px 44px}
+.sheet .draft{float:right;font-size:14px;color:var(--soft);border:1px dashed #b8b5a9;border-radius:999px;padding:4px 12px}
+.sheet h3{font-size:30px;margin-bottom:6px}
+.sheet p.one{font-size:20px;max-width:60ch;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px}
+.grid h4{font-family:BG;font-size:19px;letter-spacing:-.01em;border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:10px}
+.grid ul{margin-left:18px;display:grid;gap:7px}
+.grid .full{grid-column:1/-1}
+/* path */
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--sheet)}
+.path button{font:inherit;color:var(--ink);background:none;border:0;border-right:1px solid var(--rule);padding:16px 14px;text-align:left;cursor:pointer}
+.path button:last-child{border-right:0}
+.path button b{display:block;font-family:BG;font-size:19px}
+.path button span{font-size:14.5px;color:var(--soft)}
+.path button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.path button[aria-selected="true"] span{color:#c9c7bd}
+.stage{margin-top:16px;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:28px 32px;display:grid;grid-template-columns:1fr 1fr;gap:22px 40px}
+.stage h3{grid-column:1/-1;font-size:26px}
+.stage h4{font-family:BG;font-size:17px;margin-bottom:6px}
+.stage ul{margin-left:18px;display:grid;gap:6px}
+.stage p.exit{grid-column:1/-1;background:var(--mark);padding:12px 16px;border-radius:4px}
+/* card */
+.card{background:var(--sheet);border:1px solid var(--rule);border-left:5px solid var(--acc);border-radius:4px;padding:26px 30px;max-width:760px}
+.card dl{display:grid;grid-template-columns:150px 1fr;gap:10px 18px}
+.card dt{font-weight:650}
+.card .tag{display:inline-block;margin-bottom:14px;font-size:14px;color:var(--soft);border:1px dashed #b8b5a9;border-radius:999px;padding:4px 12px}
+/* record */
+.rec{display:grid;grid-template-columns:1fr 1fr;gap:18px 44px}
+.rec div{border-top:2px solid var(--ink);padding-top:12px}
+.rec b{font-family:BG;font-size:21px;display:block;margin-bottom:4px}
+.rec span{color:var(--soft)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);font-weight:650;text-decoration:none;border-radius:4px;padding:15px 24px}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+footer{padding:30px 0 60px;color:var(--soft);font-size:15px;border-top:1px solid var(--rule)}
+@media(max-width:860px){.hero,.grid,.stage,.rec{grid-template-columns:1fr}.path{grid-template-columns:1fr}.path button{border-right:0;border-bottom:1px solid var(--rule)}.sheet{padding:26px}.card dl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="top"><b>Richard J. Valeo</b><span>Georgetown, Colorado &nbsp;|&nbsp; <a href="mailto:rjvaleo@gmail.com">rjvaleo@gmail.com</a> &nbsp;|&nbsp; 917-664-1750</span></header>
+
+<div class="hero">
+<div><p class="who">For the Business Acceleration Team at DAFgiving360</p>
+<h1>You asked for someone to shape the charter. <mark>Here is a first draft.</mark></h1></div>
+<p>The posting for Senior Manager, Business Acceleration says the team needs a clear charter, an operating model and ways of working. <b>I wrote the version I would bring to my first week,</b> so you can see how I think before we talk. Expect it to change once I have heard from the people who do the work.</p>
+</div>
+
+<section aria-labelledby="h-charter">
+<h2 id="h-charter">The charter, on one page</h2>
+<p class="sub">If a charter needs more than a page, nobody uses it. This one is meant to be pinned up and argued with.</p>
+<div class="sheet">
+ <span class="draft">Draft for discussion</span>
+ <h3>Business Acceleration Team</h3>
+ <p class="one">We get large, cross-enterprise initiatives started well and finished properly, then hand them to the people who will run them.</p>
+ <div class="grid">
+  <div><h4>What we take on</h4><ul><li>Work that crosses more than one part of DAFgiving360 or Schwab</li><li>Work a senior sponsor has asked for by name</li><li>Work where nobody yet owns the whole picture</li></ul></div>
+  <div><h4>What we don't</h4><ul><li>Projects that sit inside one team and already have an owner</li><li>Running a thing forever once it is live</li><li>Replacing the PMO. We work alongside it.</li></ul></div>
+  <div><h4>How partners work with us</h4><ul><li>One intake conversation, with the sponsor in the room</li><li>A written scope within a week, or a clear no</li><li>A named lead from our team on every initiative</li></ul></div>
+  <div><h4>What you can count on</h4><ul><li>Every meeting we run ends with a decision and an owner</li><li>Sponsors hear about a risk from us before they hear it elsewhere</li><li>A read-out the same day as any working session</li></ul></div>
+  <div class="full"><h4>How we know it is working</h4><ul><li>Initiatives reach a decision to go or stop within 30 days of intake</li><li>Handoffs stick: the receiving team is still running it 90 days later</li><li>Partners come back with their next initiative</li></ul></div>
+ </div>
+</div>
+</section>
+
+<section aria-labelledby="h-path">
+<h2 id="h-path">How one initiative moves</h2>
+<p class="sub">Five stages, in order. Each has a clear exit, so an initiative never sits in a stage without anyone noticing. Select a stage.</p>
+<div class="path" role="tablist" aria-label="Stages of an initiative">
+ <button role="tab" aria-selected="true" data-s="0"><b>1. Intake</b><span>Is this ours?</span></button>
+ <button role="tab" aria-selected="false" data-s="1"><b>2. Scope</b><span>What exactly is it?</span></button>
+ <button role="tab" aria-selected="false" data-s="2"><b>3. Design</b><span>How will it work?</span></button>
+ <button role="tab" aria-selected="false" data-s="3"><b>4. Run</b><span>Make it happen</span></button>
+ <button role="tab" aria-selected="false" data-s="4"><b>5. Hand off</b><span>Give it a home</span></button>
+</div>
+<div class="stage" id="stage" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-card">
+<h2 id="h-card">What a decision looks like when I write it up</h2>
+<p class="sub">I use the same card for every topic in every working session. Senior leaders get the cards the same day.</p>
+<div class="card">
+ <span class="tag">Example only. The content is made up to show the format.</span>
+ <dl>
+  <dt>Topic</dt><dd>Which team owns onboarding once the new process is live</dd>
+  <dt>In the room</dt><dd>Sponsor, operations lead, PMO lead, service lead</dd>
+  <dt>The problem</dt><dd>Two teams each believe the other one owns it.</dd>
+  <dt>Proposed</dt><dd>Operations owns it. Service keeps the first 30 days. Proposed by the operations lead.</dd>
+  <dt>Decision</dt><dd>Agreed.</dd>
+  <dt>Owner</dt><dd>Operations lead</dd>
+  <dt>Next step</dt><dd>Written handoff plan by the 15th</dd>
+ </dl>
+</div>
+</section>
+
+<section aria-labelledby="h-rec">
+<h2 id="h-rec">Where I have done this</h2>
+<p class="sub">These are from my own work. Nothing here is an example.</p>
+<div class="rec">
+ <div><b>Ten vendor teams, one plan</b><span>I own release planning on a fixed-date program. I mapped all 3,501 requirements to the plan and flagged an overloaded increment before it arrived.</span></div>
+ <div><b>74 of 74</b><span>Committed requirements accepted by the client when the first increment closed.</span></div>
+ <div><b>A playbook people use</b><span>I wrote the planning playbook for the program. Every topic ends in a decision and an owner.</span></div>
+ <div><b>Leads who present their own work</b><span>I coached each workstream lead to present to the client, instead of presenting for them.</span></div>
+ <div><b>Teams built from nothing</b><span>I recruited, contracted and led a freelance team of five developers. Earlier I founded a non-profit and ran it with more than 15 direct reports.</span></div>
+ <div><b>Financial services under SOX</b><span>I ran delivery on a banking program at SunTrust where the controls were built into the workflow.</span></div>
+</div>
+<div class="cta"><a class="btn" href="mailto:rjvaleo@gmail.com?subject=Senior%20Manager%2C%20Business%20Acceleration">Email me</a><a class="btn ghost" href="https://thedigitalpolymath.com/">See my work</a><a class="btn ghost" href="https://www.linkedin.com/in/rjvaleo">LinkedIn</a></div>
+</section>
+
+<footer>Richard J. Valeo. Made for the DAFgiving360 hiring team. Not affiliated with Charles Schwab or DAFgiving360.</footer>
+</div>
+<script>
+const S=[
+ {t:"Intake: is this ours?",d:["One conversation with the sponsor and the person who raised it","Check it against the charter: does it cross teams, and does it lack an owner?","Ask what happens if nobody does it"],p:["A yes with a named lead, or a clear no with a pointer to who should take it"],x:"Exit: the sponsor has an answer within a week."},
+ {t:"Scope: what exactly is it?",d:["Write the problem in two sentences the sponsor agrees with","List who is affected and who has to say yes","Name what is out of scope, in writing"],p:["A one-page scope the sponsor signs","A first list of risks and dependencies"],x:"Exit: the sponsor and the PMO agree on what done means."},
+ {t:"Design: how will it work?",d:["Working sessions with the people who do the job today","Options with cost, risk and effort for each","A recommendation, not a menu"],p:["A plan with milestones and owners","Decision cards from every session, sent the same day"],x:"Exit: leadership picks an option and funds it."},
+ {t:"Run: make it happen",d:["A short weekly check on milestones, risks and blockers","Chase anything stuck for more than a week","Tell the sponsor about a slip before the date passes"],p:["A weekly one-page status","A running list of decisions made and why"],x:"Exit: the thing is live and doing what the scope said."},
+ {t:"Hand off: give it a home",d:["Agree the receiving team and its lead early, not at the end","Walk them through the decisions and the open risks","Stay close for the first 30 days, then step back"],p:["A written handoff the receiving lead has accepted","What we learned, added to the team's playbook"],x:"Exit: the receiving team is running it without us."}];
+const tabs=[...document.querySelectorAll('.path button')],st=document.getElementById('stage');
+function show(i){tabs.forEach((t,n)=>t.setAttribute('aria-selected',n===i));const s=S[i];st.innerHTML='<h3>'+s.t+'</h3><div><h4>What I do</h4><ul>'+s.d.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div><h4>What comes out</h4><ul>'+s.p.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><p class="exit">'+s.x+'</p>'}
+tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));show(0);
+</script>
+</body>
+</html>
