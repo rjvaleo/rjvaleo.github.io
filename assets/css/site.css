@@ -215,7 +215,7 @@ main+.foot{margin-top:70px;border-top:1px solid var(--line)}
 
 /* ---------- home: the work map is the background of the first screen */
 body{overflow-x:clip}
-.nav{position:relative;z-index:5}
+.nav{position:relative;z-index:70}
 .hero{display:block;position:relative;isolation:isolate;min-height:clamp(640px,calc(100svh - 92px),900px);padding:40px 0 48px;pointer-events:none}
 .hero a,.hero button,.hero .legend{pointer-events:auto}
 .bgmap{position:absolute;z-index:-1;top:-92px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:radial-gradient(70% 80% at 68% 45%,#15162a 0%,#0c0c10 62%,#0a0a0c 100%);pointer-events:auto}
