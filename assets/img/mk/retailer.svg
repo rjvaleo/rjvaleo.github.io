@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Segoe UI,Arial,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10291f"/><stop offset="1" stop-color="#0c0d16"/></linearGradient>
+    <radialGradient id="sw" cx="0" cy="0" r="1"><stop offset="0" stop-color="#7ee0c0" stop-opacity=".55"/><stop offset="1" stop-color="#7ee0c0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <!-- brand wordmark stands in for the logo file -->
+  <text x="44" y="72" font-size="42" font-weight="800" fill="#f2f0e9" letter-spacing="-1">crocs</text>
+  <text x="46" y="100" font-size="16" fill="#9fc7b8">Release Radar</text>
+  <!-- the radar -->
+  <g transform="translate(520 260)">
+    <g fill="none" stroke="#2f6d5a" stroke-width="1.5"><circle r="60"/><circle r="120"/><circle r="180"/><path d="M-196 0H196M0-196V196"/></g>
+    <path d="M0 0L180 0A180 180 0 0 0 127-127z" fill="#7ee0c0" opacity=".2"/>
+    <path d="M0 0L127-127" stroke="#7ee0c0" stroke-width="3"/>
+    <circle r="7" fill="#7ee0c0"/>
+    <!-- four gates on the way to go-live -->
+    <g font-size="15" font-weight="700" fill="#eafff8">
+      <circle cx="-122" cy="62" r="11" fill="#7ee0c0"/><text x="-122" y="96" text-anchor="middle">Build</text>
+      <circle cx="-64" cy="-70" r="11" fill="#7ee0c0"/><text x="-64" y="-90" text-anchor="middle">Test</text>
+      <circle cx="58" cy="-96" r="11" fill="#7ee0c0"/><text x="58" y="-116" text-anchor="middle">UAT</text>
+      <circle cx="132" cy="-18" r="11" fill="#ffd166"/><text x="132" y="14" text-anchor="middle" fill="#ffe7a8">Cutover</text>
+    </g>
+    <path d="M-122 62Q-110-30-64-70Q-10-110 58-96Q110-80 132-18" fill="none" stroke="#eafff8" stroke-width="2" stroke-dasharray="5 7" opacity=".7"/>
+  </g>
+  <g transform="translate(96 330)"><path d="M0 0l44 14v34q0 34-44 52q-44-18-44-52V14z" fill="#143528" stroke="#7ee0c0" stroke-width="2.5"/><text x="0" y="56" text-anchor="middle" font-size="22" font-weight="800" fill="#d9fff2">SOX</text></g>
+  <text x="160" y="380" font-size="15" fill="#c7e6db">Every stage gated,</text><text x="160" y="402" font-size="15" fill="#c7e6db">go-live on time</text>
+</svg>

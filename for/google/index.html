@@ -75,8 +75,41 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:15px;border-top:1px soli
 @media(max-width:560px){.rcca{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-</head>
-<body>
+<style>
+/* star field behind every page */
+.mk-stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body>.w,body>.mk-note,body>header,body>main,body>footer,body>.top,body>.sitebar{position:relative;z-index:1}
+</style></head>
+<body><canvas class="mk-stars" aria-hidden="true"></canvas><script>// a slow star field, drifting toward the viewer
+(function () {
+  var cv = document.querySelector('.mk-stars');
+  if (!cv) return;
+  var cx = cv.getContext('2d'), W, H, stars = [], N = 420;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  function star(s) { s.x = (Math.random() - 0.5) * 2; s.y = (Math.random() - 0.5) * 2; s.z = Math.random() * 0.95 + 0.05; return s; }
+  for (var i = 0; i < N; i++) stars.push(star({}));
+  function draw() {
+    cx.clearRect(0, 0, W, H);
+    var light = document.documentElement.getAttribute('data-theme') === 'light';
+    for (var i = 0; i < N; i++) {
+      var s = stars[i];
+      if (!still) { s.z -= 0.0009; if (s.z <= 0.02) star(s).z = 1; }
+      var k = 0.5 / s.z, px = W / 2 + s.x * k * W, py = H / 2 + s.y * k * H;
+      if (px < 0 || px > W || py < 0 || py > H) { if (!still) star(s).z = 1; continue; }
+      var a = Math.min(1, (1 - s.z) * 1.3), r = Math.max(0.5, (1 - s.z) * 1.9);
+      cx.fillStyle = light ? 'rgba(40,44,90,' + (a * 0.5) + ')' : 'rgba(215,222,255,' + a + ')';
+      cx.beginPath();
+      cx.arc(px, py, r, 0, 6.283);
+      cx.fill();
+    }
+    if (!still) requestAnimationFrame(draw);
+  }
+  addEventListener('resize', size);
+  size();
+  draw();
+})();
+</script>
 <div class="w">
 <header class="top"><b><i></i>Richard J. Valeo</b><span>Georgetown, Colorado &nbsp;|&nbsp; <a href="mailto:rjvaleo@gmail.com">rjvaleo@gmail.com</a> &nbsp;|&nbsp; 917-664-1750</span></header>
 

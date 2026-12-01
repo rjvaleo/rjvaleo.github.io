@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Segoe UI,Arial,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#171a33"/><stop offset="1" stop-color="#0d0e17"/></linearGradient>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#23274a" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/><rect width="800" height="500" fill="url(#g)" opacity=".6"/>
+  <!-- three model sources -->
+  <g font-size="17" fill="#dfe3ff" font-weight="600">
+    <rect x="40" y="96" width="150" height="50" rx="12" fill="#20244a" stroke="#8f9dff"/><text x="115" y="127" text-anchor="middle">Gemini</text>
+    <rect x="40" y="226" width="150" height="50" rx="12" fill="#20244a" stroke="#8f9dff"/><text x="115" y="257" text-anchor="middle">ChatGPT</text>
+    <rect x="40" y="356" width="150" height="50" rx="12" fill="#20244a" stroke="#8f9dff"/><text x="115" y="387" text-anchor="middle">Claude</text>
+  </g>
+  <!-- pipes -->
+  <g fill="none" stroke="#3a4080" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M190 121H300V251H360"/><path d="M190 251H360"/><path d="M190 381H300V251"/>
+    <path d="M520 251H640"/>
+  </g>
+  <g fill="none" stroke="#5a64c8" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round">
+    <path d="M190 121H300V251H360"/><path d="M190 251H360"/><path d="M190 381H300V251"/><path d="M520 251H640"/>
+  </g>
+  <g fill="#7ee0c0"><circle cx="240" cy="121" r="6"/><circle cx="300" cy="190" r="6"/><circle cx="262" cy="251" r="6"/><circle cx="300" cy="330" r="6"/><circle cx="560" cy="251" r="6"/><circle cx="606" cy="251" r="6"/></g>
+  <!-- pipe joints -->
+  <g fill="#262a55" stroke="#8f9dff" stroke-width="2"><rect x="286" y="237" width="28" height="28" rx="6"/><rect x="346" y="231" width="20" height="40" rx="5"/><rect x="514" y="231" width="20" height="40" rx="5"/></g>
+  <!-- tuned model -->
+  <rect x="640" y="206" width="124" height="90" rx="16" fill="#1c3a34" stroke="#7ee0c0" stroke-width="2"/>
+  <text x="702" y="246" text-anchor="middle" font-size="16" fill="#bff3e2" font-weight="600">Tuned</text>
+  <text x="702" y="270" text-anchor="middle" font-size="16" fill="#bff3e2" font-weight="600">model</text>
+  <!-- the builder: hat, mask, plain shirt, wrench on the joint -->
+  <g transform="translate(440 250)">
+    <ellipse cx="0" cy="150" rx="74" ry="12" fill="#000" opacity=".35"/>
+    <path d="M-46 150V44q0-36 46-36t46 36v106z" fill="#8f9dff"/>
+    <path d="M-46 62q-34 6-58-34" fill="none" stroke="#8f9dff" stroke-width="22" stroke-linecap="round"/>
+    <path d="M46 62q30 10 42 44" fill="none" stroke="#8f9dff" stroke-width="22" stroke-linecap="round"/>
+    <circle cx="-104" cy="28" r="12" fill="#e9d9c8"/>
+    <!-- wrench -->
+    <g transform="translate(-104 28) rotate(-38)"><rect x="-6" y="-66" width="12" height="62" rx="5" fill="#c9cde0"/><path d="M-17-86a17 17 0 1 0 34 0h-10v12h-14v-12z" fill="#c9cde0"/></g>
+    <circle cx="88" cy="106" r="12" fill="#e9d9c8"/>
+    <circle cx="0" cy="-32" r="44" fill="#e9d9c8"/>
+    <rect x="-46" y="-48" width="92" height="26" rx="13" fill="#15172b"/>
+    <ellipse cx="-17" cy="-35" rx="9" ry="7" fill="#fff"/><ellipse cx="17" cy="-35" rx="9" ry="7" fill="#fff"/>
+    <circle cx="-15" cy="-35" r="3.5" fill="#15172b"/><circle cx="19" cy="-35" r="3.5" fill="#15172b"/>
+    <path d="M-12-6q12 9 24 0" fill="none" stroke="#15172b" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-70" rx="66" ry="11" fill="#15172b"/>
+    <path d="M-38-72q0-40 38-40t38 40z" fill="#22254a"/><rect x="-38" y="-80" width="76" height="8" fill="#8f9dff"/>
+  </g>
+</svg>
