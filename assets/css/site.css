@@ -604,3 +604,36 @@ button.rx-card:hover .go{background:var(--acc);color:#0a0a0c}
 .timeline li ul{list-style:disc;margin:0 0 4px 22px;color:#dcdcd6;font-size:17.5px;line-height:1.45}
 :root[data-theme=light] .timeline li ul{color:#2e2e33}
 .timeline li ul li{display:list-item;padding:2px 0;border:0;grid-template-columns:none}
+
+/* hero carousel: slides in and out, with an arrow on each side */
+.tgw{position:relative}
+.tgv{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility .55s}
+.tga{position:absolute;top:50%;z-index:3;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:0;background:var(--surf);color:var(--paper);box-shadow:inset 0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.35);display:grid;place-items:center;transition:box-shadow .2s,transform .2s}
+.tga svg{width:20px;height:20px}
+.tga:hover,.tga:focus-visible{box-shadow:inset 0 0 0 1px var(--acc),0 8px 24px rgba(0,0,0,.35);transform:scale(1.06)}
+.tga-p{left:-30px}.tga-n{right:-30px}
+@media (max-width:1500px){.tga-n{right:-8px}}
+@media (max-width:760px){.tga{top:auto;bottom:-6px;margin-top:0}.tga-p{left:calc(50% - 52px)}.tga-n{right:calc(50% - 52px)}.tgw{padding-bottom:52px}}
+@media (prefers-reduced-motion:reduce){.tgv,.tga{transition:none}}
+
+/* case study as one long page: every section open, the tabs jump to them */
+.rx[data-long] .rx-pnav{display:none}
+.rx[data-long] .rx-panel{scroll-margin-top:84px}
+.rx[data-long] .rx-panel+.rx-panel{border-top:1px solid var(--line);margin-top:48px}
+.rx-shot{margin:34px 0 0;max-width:1040px}
+.rx-shot+.rx-shot{margin-top:26px}
+.rx-shot img{width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(0,0,0,.35)}
+.rx-shot figcaption{margin-top:12px;color:var(--muted);font-size:15px;line-height:1.4}
+
+/* case study: badge row under the hero picture, and inline links in list items */
+.badges{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.badges li{font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:8px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);color:var(--paper)}
+.badges li:first-child{box-shadow:inset 0 0 0 1px var(--acc)}
+.rx-items a.inl{color:var(--acc);border-bottom:1px solid currentColor}
+
+/* case study: run the app in the page */
+.runwrap{position:relative}
+.runwrap .runit{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);box-shadow:0 12px 34px rgba(0,0,0,.55)}
+.runwrap.live{height:820px;max-height:none;aspect-ratio:auto;padding:0;overflow:hidden}
+.runwrap.live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0a0d12}
+@media (max-width:760px){.runwrap.live{height:86vh}}
