@@ -670,3 +670,4 @@ button.rx-card:hover .go{background:var(--acc);color:#0a0a0c}
 .nav .m3d{display:none}
 @media (max-width:900px){.wkp{display:none}.nav .wk>a:before{display:none}.nav .wk>a{margin-right:0}.nav .m3d{display:inline-block}}
 @media (max-width:560px){.nav nav{gap:16px}.nav nav>a:not(.cta),.nav .wk>a{display:inline-block!important}}
+
