@@ -3,6 +3,7 @@
   var rx = document.querySelector('.rx');
   if (!rx) return;
   rx.classList.add('js');
+  var long = rx.hasAttribute('data-long');  // one long page: every section stays open, the tabs jump to them
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var tabs = [].slice.call(rx.querySelectorAll('[role=tab]'));
   var panels = [].slice.call(rx.querySelectorAll('[role=tabpanel]'));
@@ -17,16 +18,16 @@
       if (on && focus) t.focus();
     });
     if (!found) return false;
-    panels.forEach(function (p) { p.hidden = p.id !== 'p-' + key; });
+    if (!long) panels.forEach(function (p) { p.hidden = p.id !== 'p-' + key; });
     window.dispatchEvent(new Event('resize'));  // canvases inside a panel size themselves when it shows
     if (typeof tours !== 'undefined' && tours[key] && tours[key].tour) tours[key].tour();
     if (key === 'problem' && typeof flipOnce === 'function') flipOnce();
     if (history.replaceState) history.replaceState(null, '', '#' + key);
-    if (scroll) rx.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    if (scroll) (long ? document.getElementById('p-' + key) : rx).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     return true;
   }
   tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { show(t.id.slice(4)); });
+    t.addEventListener('click', function () { show(t.id.slice(4), false, long); });
     t.addEventListener('keydown', function (e) {
       var n = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key];
       if (e.key === 'Home') n = -i; if (e.key === 'End') n = tabs.length - 1 - i;
@@ -35,7 +36,7 @@
       show(tabs[(i + n + tabs.length) % tabs.length].id.slice(4), true);
     });
   });
-  if (!show(location.hash.slice(1))) show(tabs[0].id.slice(4));
+  if (!show(location.hash.slice(1), false, long && location.hash.length > 1)) show(tabs[0].id.slice(4));
 
   // A diagram whose parts explain themselves: select a part, its detail shows.
   function picker(svgSel, partSel, detailSel) {
@@ -121,4 +122,18 @@
       });
     });
   });
+
+  // Long page: the tab for the section on screen is the selected one, and each diagram tours when it first shows.
+  if (long && 'IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var key = e.target.id.slice(2);
+        tabs.forEach(function (t) { var on = t.id === 'tab-' + key; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+        if (tours[key] && tours[key].tour) tours[key].tour();
+        if (key === 'problem') flipOnce();
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    panels.forEach(function (p) { spy.observe(p); });
+  }
 })();

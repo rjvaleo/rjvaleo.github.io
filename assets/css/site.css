@@ -558,3 +558,42 @@ button.rx-card:hover .go{background:var(--acc);color:#0a0a0c}
 @media (max-width:760px){.tgp{perspective:none;padding:8px 0 20px}.tgg{transform:none;flex-wrap:wrap}.tgc{flex:1 1 140px;margin-top:0!important}.tgt,.tgt img{width:100%}.tgt img{height:auto;aspect-ratio:150/92}.tgt:hover,.tgt:focus-visible{transform:none}}
 @media (max-width:600px){.feat.h3{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.tgt,.tgc,.artc .ai img{transition:none}.tgt:hover,.tgt:focus-visible{transform:none}}
+
+/* home: article badge above the headline; logos visible in light mode */
+:root[data-theme=light] .brandrow img,:root[data-theme=light] .cwall img{filter:invert(1)}
+
+/* a card that cycles through a series of screenshots (five, four seconds each) */
+.t .im.series>div{opacity:0;animation:ser 20s infinite}
+.t .im.series>div:nth-child(2){animation-delay:4s}.t .im.series>div:nth-child(3){animation-delay:8s}.t .im.series>div:nth-child(4){animation-delay:12s}.t .im.series>div:nth-child(5){animation-delay:16s}
+@keyframes ser{0%{opacity:0}2.5%,20%{opacity:1}22.5%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.t .im.series>div{animation:none}.t .im.series>div:first-child{opacity:1}}
+
+/* home hero panel: the work grid and the new-article panel take turns */
+.tgw{position:relative}
+.tgs{display:flex;gap:6px;align-self:flex-end}
+.tgs button{background:transparent;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--muted);min-height:36px}
+.tgs button.on{background:var(--surf);color:var(--paper);box-shadow:inset 0 0 0 1px var(--acc)}
+.tgv{transition:opacity .7s ease,visibility .7s;opacity:0;visibility:hidden}
+.tgv.on{opacity:1;visibility:visible}
+.tgv-grid{display:flex;flex-direction:column;gap:18px}
+.tgv-art{position:absolute;left:30px;right:0;top:92px;bottom:70px;perspective:1500px;display:block}
+.tgv-art img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px;box-shadow:0 0 0 1px rgba(242,240,233,.16),0 30px 70px rgba(0,0,0,.55);transform:rotateY(-9deg) rotateX(4deg);transform-origin:40% 50%;transition:transform .4s ease}
+.tgv-art:hover img,.tgv-art:focus-visible img{transform:rotateY(-4deg) rotateX(2deg)}
+.tgv-art .ta{position:absolute;left:-18px;bottom:26px;max-width:380px;display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:16px;background:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 20px 50px rgba(0,0,0,.5)}
+.tgv-art small{color:var(--acc);font-weight:650;font-size:13.5px}
+.tgv-art b{font-family:BG,IT,sans-serif;font-size:27px;line-height:1.08;letter-spacing:-.025em;font-stretch:88%}
+.tgv-art .ta>span{color:var(--muted);font-size:15.5px;line-height:1.4}
+.tgv-art em{align-self:flex-start;margin-top:8px;background:var(--acc);color:#0a0a0c;font-weight:600;font-size:15px;padding:11px 18px;border-radius:999px}
+:root[data-theme=light] .tgv-art em{color:#fff}
+:root[data-theme=light] .tgv-art img{box-shadow:0 0 0 1px #dcdad2,0 30px 70px rgba(40,40,60,.22)}
+@media (max-width:760px){.tgv-art{left:0;top:56px;bottom:20px}.tgv-art img,.tgv-art:hover img{transform:none}.tgv-art .ta{left:10px;right:10px;bottom:10px;max-width:none}}
+@media (prefers-reduced-motion:reduce){.tgv,.tgv-art img{transition:none}}
+
+/* case study as one long page: every section open, the tabs jump to them */
+.rx[data-long] .rx-pnav{display:none}
+.rx[data-long] .rx-panel{scroll-margin-top:84px}
+.rx[data-long] .rx-panel+.rx-panel{border-top:1px solid var(--line);margin-top:48px}
+.rx-shot{margin:34px 0 0;max-width:1040px}
+.rx-shot+.rx-shot{margin-top:26px}
+.rx-shot img{width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(0,0,0,.35)}
+.rx-shot figcaption{margin-top:12px;color:var(--muted);font-size:15px;line-height:1.4}
