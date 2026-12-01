@@ -637,3 +637,12 @@ button.rx-card:hover .go{background:var(--acc);color:#0a0a0c}
 .runwrap.live{height:820px;max-height:none;aspect-ratio:auto;padding:0;overflow:hidden}
 .runwrap.live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0a0d12}
 @media (max-width:760px){.runwrap.live{height:86vh}}
+
+/* site name over RJ's name */
+.nav .me .me-t{display:flex;flex-direction:column;line-height:1.02}.nav .me .me-t small{font-family:IT,sans-serif;font-weight:500;font-size:13px;letter-spacing:0;color:var(--muted);margin-top:3px}
+.why-dp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start;padding:34px 0 8px;margin-bottom:40px;border-bottom:1px solid var(--line)}.why-dp h2{font-size:clamp(26px,2.8vw,38px)}.why-dp p{color:var(--muted);font-size:18px;line-height:1.5;margin:0 0 12px;max-width:62ch}.why-dp p b{color:var(--paper)}.why-dp a{color:var(--acc)}@media (max-width:900px){.why-dp{grid-template-columns:1fr;gap:12px}}
+
+/* heroes with several pictures across */
+.chero.strip{aspect-ratio:auto!important;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:16px;padding:22px}.chero.strip img{display:block;width:100%;aspect-ratio:var(--ar);object-fit:cover;object-position:center top;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}@media (max-width:700px){.chero.strip{grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}}
+/* agency logos in "Who I've delivered for" */
+.cwall .via{display:flex;align-items:center;gap:8px}.cwall img.agl{height:22px;width:auto;max-width:100px;margin:0;opacity:.9}.cwall b.cr{font-family:"Arial Rounded MT Bold",Nunito,"Varela Round",Arial,sans-serif;font-size:30px;font-weight:900;letter-spacing:-.03em}.cwall b.ep{font-family:IT,sans-serif;font-size:28px;font-weight:300;letter-spacing:.02em}

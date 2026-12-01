@@ -213,5 +213,5 @@ const tabs=[...document.querySelectorAll('.podlist button')],panel=document.getE
 function show(i){tabs.forEach((t,n)=>t.setAttribute('aria-selected',n===i));panel.innerHTML='<h3>'+tabs[i].firstChild.textContent+': first conversation</h3><ul>'+Q[i].map(q=>'<li>'+q+'</li>').join('')+'</ul><p class="note">The answers go into one shared list of dependencies, decisions and risks. That list is what the Monday and Wednesday meetings run from.</p>'}
 tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));show(0);
 </script>
-</body>
+<script src="/assets/js/track.js" defer></script></body>
 </html>

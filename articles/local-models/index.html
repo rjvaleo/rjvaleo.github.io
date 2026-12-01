@@ -58,7 +58,7 @@ main>.more{max-width:none}
 .shots .pv{left:calc(50% - min(880px,78vw) / 2 - 25px)}
 .shots .nx{right:calc(50% - min(880px,78vw) / 2 - 25px)}
 @media (max-width:700px){.shots{margin:24px -20px 0;-webkit-mask-image:none;mask-image:none}.shots .sl{--cw:88vw}.shots .pv{left:4px}.shots .nx{right:4px}.shots button{width:40px;height:40px;margin-top:-20px}}
-</style><style>
+.sitebar .me-t{display:flex;flex-direction:column;line-height:1.05}.sitebar .me-t small{font-family:var(--body);font-weight:400;font-size:12px;color:var(--mute);margin-top:3px}</style><style>
 /* star field behind every page */
 .mk-stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 body>.w,body>.mk-note,body>header,body>main,body>footer,body>.top,body>.sitebar{position:relative;z-index:1}
@@ -91,7 +91,7 @@ body>.w,body>.mk-note,body>header,body>main,body>footer,body>.top,body>.sitebar{
   size();
   draw();
 })();
-</script><header class="sitebar"><a class="me" href="/"><i></i>Richard J. Valeo</a><nav aria-label="Site"><a href="/work.html">Work</a><a href="/map.html">3D Work Explorer</a><a href="/how-i-work.html">How I work</a><a href="/about.html">About</a><a href="/contact.html">Let&rsquo;s talk</a></nav></header><div class="top"><svg id="hdr" viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three machines on a home network passing task files and reports to each other">
+</script><header class="sitebar"><a class="me" href="/"><i></i><span class="me-t"><b>The Digital Polymath</b><small>Richard J. Valeo</small></span></a><nav aria-label="Site"><a href="/work.html">Work</a><a href="/map.html">3D Work Explorer</a><a href="/how-i-work.html">How I work</a><a href="/about.html">About</a><a href="/contact.html">Let&rsquo;s talk</a></nav></header><div class="top"><svg id="hdr" viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three machines on a home network passing task files and reports to each other">
   <defs>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#232831" stroke-width="1"/></pattern>
     <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2b63c" stop-opacity=".22"/><stop offset="1" stop-color="#f2b63c" stop-opacity="0"/></radialGradient>
@@ -247,4 +247,4 @@ R.addEventListener("click",function(e){var b=e.target.closest("button");if(b){sh
 R.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")show(n-1);if(e.key==="ArrowRight")show(n+1)});
 R.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
 R.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)show(n+(dx<0?1:-1))});
-addEventListener("resize",place);n=0;place()})()</script></body></html>
+addEventListener("resize",place);n=0;place()})()</script><script src="/assets/js/track.js" defer></script></body></html>

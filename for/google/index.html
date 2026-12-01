@@ -195,5 +195,5 @@ const nodes=[...document.querySelectorAll('.node')],det=document.getElementById(
 function show(i){nodes.forEach((n,k)=>n.setAttribute('aria-pressed',k===i));const n=N[i];det.innerHTML='<h3>'+n.t+'</h3><p class="state '+n.s+'">'+n.l+'</p><dl><div><dt>Owner</dt><dd>'+n.o+'</dd></div><div><dt>What is happening</dt><dd>'+n.d+'</dd></div><div><dt>What I am doing about it</dt><dd>'+n.a+'</dd></div></dl>'}
 nodes.forEach((n,i)=>{n.addEventListener('click',()=>show(i));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}})});show(2);
 </script>
-</body>
+<script src="/assets/js/track.js" defer></script></body>
 </html>

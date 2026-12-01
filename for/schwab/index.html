@@ -188,5 +188,5 @@ const tabs=[...document.querySelectorAll('.path button')],st=document.getElement
 function show(i){tabs.forEach((t,n)=>t.setAttribute('aria-selected',n===i));const s=S[i];st.innerHTML='<h3>'+s.t+'</h3><div><h4>What I do</h4><ul>'+s.d.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div><h4>What comes out</h4><ul>'+s.p.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><p class="exit">'+s.x+'</p>'}
 tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));show(0);
 </script>
-</body>
+<script src="/assets/js/track.js" defer></script></body>
 </html>
