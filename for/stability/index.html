@@ -108,8 +108,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 </style>
 </head>
 <body>
-<!-- To move the finish time, change data-due (ISO time with the -07:00 offset) and data-asof. -->
-<div class="wip" id="wip" data-due="2026-12-02T18:00:00-07:00" data-due-label="Wednesday, December 2, 6:00 PM Mountain" data-asof="December 2, 2026, 4:45 PM Mountain"><div class="w"><span><b>Work in progress.</b> As of <span id="asof"></span>, this is the alpha plan. Small and Medium adapters have finished and their clips are rendered. The listening write-up is next. Target for the finished write-up: <span id="duel"></span>.</span><span class="cd" id="cd" aria-live="off"></span></div></div>
+<div class="wip" id="wip" data-section="status-bar"><div class="w"><span><b>Experiment closed.</b> December 2, 2026, 4:45 PM Mountain. The training made music that sounds like mine, and the closing verdict and what I learned are below.</span><a href="#closing-2026-12-02" data-ga="bar-closing" style="color:inherit;font-weight:700">Read the closing verdict</a></div></div>
 <div class="w">
   <div class="top">
     <b><i></i>Richard J. Valeo</b>
@@ -120,7 +119,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
     <div>
       <p class="q">For the Creative team at Stability AI. Your posting opens with &ldquo;a musician who builds.&rdquo;</p>
       <h1>A musician <span>who builds.</span></h1>
-      <p class="l">Hi, I'm Richard. I have been releasing electronic music since 1992, and I build the audio tools I wish I had. This week I am teaching Stable Audio 3 what my own records sound like. It is not done. This page shows exactly where it stands, with times.</p>
+      <p class="l">Hi, I'm Richard. I have been releasing electronic music since 1992, and I build the audio tools I wish I had. This week I taught Stable Audio 3 what my own records sound like. This page shows exactly how it went, with times, and what I learned.</p>
       <div class="btns"><a class="btn p" href="#training" data-ga="hero-training">See the training</a><a class="btn" href="#listen" data-ga="hero-listen">Hear the records</a></div>
     </div>
     <figure class="wall">
@@ -146,7 +145,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 <section id="training" data-section="training"><div class="w">
   <h2>Teaching Stable Audio 3 my records</h2>
   <p class="sub">I had run your open models for months, but I had never trained a LoRA. Your posting was the push. I am training one adapter per record, on my own finished masters, so each adapter learns the sound of one record. This is the working write-up. It has everything in it, including what I don't know yet.</p>
-  <p class="live"><i></i><span><b>Where it stands.</b> December 2, 2026, 12:03 AM Mountain: the first Medium-model adapters have finished and their demo clips are rendered, for Mission To Mars and The Shadowlands. At 4:18 PM the dashboard counts 38 runs, 9,605 training clips in 83 sets, 150 adapter files and 635 demo clips. A full-length Medium run on my Isomer Transition tracks has finished its 500 steps in the cloud, and another full-length Medium run has launched. The tables below are from 9:57 PM and I have not written up a listening verdict yet.</span></p>
+  <p class="live"><i></i><span><b>Where it stands.</b> December 2, 2026, 4:45 PM Mountain: the experiment is closed. Every overnight run finished, I listened to every clip, and the training made music that sounds like mine but not yet like a finished track. The final dashboard count is 38 runs, 9,605 training clips in 83 sets, 150 adapter files and 635 demo clips. My closing verdict and what I learned are in <a href="#closing-2026-12-02" data-ga="status-closing">the closing note</a>.</span></p>
 
   <div class="cs">
     <div>
@@ -453,7 +452,6 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 
 <div class="w"><footer>Richard J. Valeo, Georgetown, Colorado. Made for the Creative team at Stability AI. Not affiliated with Stability AI.</footer></div>
 <script>
-(function(){var w=document.getElementById("wip"),due=new Date(w.getAttribute("data-due")).getTime(),cd=document.getElementById("cd");document.getElementById("asof").textContent=w.getAttribute("data-asof");document.getElementById("duel").textContent=w.getAttribute("data-due-label");function p(n){return(n<10?"0":"")+n}function t(){var d=due-Date.now();if(d<=0){cd.textContent="Past the target. New time coming.";return}var h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4),x=Math.floor(d%6e4/1e3);cd.textContent=p(h)+"h "+p(m)+"m "+p(x)+"s to go"}t();setInterval(t,1000)})();
 document.addEventListener("click",function(e){var a=e.target.closest("[data-ga]");if(a&&window.gtag){var s=a.closest("[data-section]");gtag("event","ui_click",{control:a.getAttribute("data-ga"),section:s?s.getAttribute("data-section"):"top"})}});
 if("IntersectionObserver" in window){var seen={},io=new IntersectionObserver(function(es){es.forEach(function(x){var n=x.target.getAttribute("data-section");if(x.isIntersecting&&!seen[n]){seen[n]=1;if(window.gtag)gtag("event","view_section",{section:n})}})},{threshold:.35});document.querySelectorAll("[data-section]").forEach(function(s){io.observe(s)})}
 </script>
