@@ -78,6 +78,7 @@ td:first-child{font-weight:620}
 .live{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(95,208,143,.08);border:1px solid rgba(95,208,143,.35);border-radius:10px;padding:11px 15px;margin-bottom:26px;font-size:15.5px;color:#d5e9dd;max-width:52em}.live i{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none;animation:pu 1.6s infinite}@keyframes pu{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.live i{animation:none}}
 .wip{position:sticky;top:0;z-index:20;background:#f0b35a;color:#17130a;font-size:15px;line-height:1.35}.wip .w{display:flex;gap:8px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}.wip b{font-family:BG;font-weight:720;font-stretch:88%;font-size:16px}.wip .cd{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:15px;background:#17130a;color:#f0b35a;border-radius:7px;padding:4px 10px;white-space:nowrap}
 .plan{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.plan li{counter-increment:p;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 15px;font-size:15.5px;color:#c3c8d6;line-height:1.4}.plan li:before{content:counter(p);display:block;font-family:BG;font-weight:700;font-size:20px;color:var(--wt);margin-bottom:4px}.plan b{display:block;color:#fff;font-family:BG;font-size:18px;font-stretch:90%;margin-bottom:2px}@media(max-width:900px){.plan{grid-template-columns:1fr 1fr}}
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.learn div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px 17px}.learn b{display:block;font-family:BG;font-size:19px;font-stretch:90%;color:#fff;margin-bottom:5px}.learn p{font-size:15.5px;color:#c3c8d6;line-height:1.45}.learn time{display:block;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--acc);margin-top:9px}@media(max-width:900px){.learn{grid-template-columns:1fr}}
 .note{margin-top:22px;background:var(--surf);border:1px solid var(--line);border-left:3px solid var(--wt);border-radius:10px;padding:16px 18px;color:#d5d9e4;max-width:52em}
 
 /* tools */
@@ -105,7 +106,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 </head>
 <body>
 <!-- To move the finish time, change data-due (ISO time with the -07:00 offset) and data-asof. -->
-<div class="wip" id="wip" data-due="2026-12-02T18:00:00-07:00" data-due-label="Wednesday, December 2, 6:00 PM Mountain" data-asof="December 1, 2026, 9:30 PM Mountain"><div class="w"><span><b>Work in progress.</b> As of <span id="asof"></span>, this is the alpha plan. No model is trained yet. Target for the finished write-up: <span id="duel"></span>.</span><span class="cd" id="cd" aria-live="off"></span></div></div>
+<div class="wip" id="wip" data-due="2026-12-02T18:00:00-07:00" data-due-label="Wednesday, December 2, 6:00 PM Mountain" data-asof="December 1, 2026, 9:36 PM Mountain"><div class="w"><span><b>Work in progress.</b> As of <span id="asof"></span>, this is the alpha plan. No model is trained yet. Target for the finished write-up: <span id="duel"></span>.</span><span class="cd" id="cd" aria-live="off"></span></div></div>
 <div class="w">
   <div class="top">
     <b><i></i>Richard J. Valeo</b>
@@ -142,7 +143,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 <section id="training" data-section="training"><div class="w">
   <h2>Teaching Stable Audio 3 my records</h2>
   <p class="sub">I had run your open models for months, but I had never trained a LoRA. Your posting was the push. I started this week, on the PC under my desk, with my own masters as the training set.</p>
-  <p class="live"><i></i><span><b>Where it stands right now.</b> December 1, 2026, 9:25 PM Mountain: the datasets are built and test runs have started. Nothing is trained to a finished state yet. I update this page as it moves.</span></p>
+  <p class="live"><i></i><span><b>Where it stands right now.</b> December 1, 2026, 9:36 PM Mountain: the datasets are built and training is in progress, on the local GPU and on rented servers. Nothing is trained to a finished state yet. I update this page as it moves.</span></p>
   <h3 style="font-size:26px;margin-top:8px">The plan</h3>
   <ol class="plan">
     <li><b>Train</b>A first LoRA per record, to hear what the model picks up on its own.</li>
@@ -181,6 +182,13 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
       <tr><td>Mission To Mars</td><td>Moodgadget, 2007</td><td><span class="tag">isomm</span></td><td><span class="st n">Queued</span> Dataset built from the masters.</td></tr>
     </tbody>
   </table>
+  <h3 style="font-size:26px;margin-top:40px">What I have learned so far</h3>
+  <div class="learn">
+    <div><b>One GPU was not enough</b><p>I started on the local card. Then I moved runs to Google Colab. Then I rented servers on Hugging Face so everything could train at the same time.</p><time datetime="2026-12-01T21:36">Noted Dec 1, 9:36 PM</time></div>
+    <div><b>DC offset broke the first files</b><p>The first audio files I fed in had errors, and the cause was DC offset in the source audio. The full account of how I found it and what I changed goes in the write-up.</p><time datetime="2026-12-01T21:36">Noted Dec 1, 9:36 PM</time></div>
+    <div><b>IDM is hard material</b><p>This genre is not easy for a model to reproduce, because so much of it is sound design. That is what makes it interesting to try.</p><time datetime="2026-12-01T21:36">Noted Dec 1, 9:36 PM</time></div>
+  </div>
+  <p style="color:#c3c8d6;margin-top:16px;max-width:52em">What I am testing now: I fed it several of my records. Some albums are very close to each other and some are not. They share a style, with different variants inside it. I want to hear how well the model tells them apart. I don't know yet.</p>
   <h3 style="font-size:26px;margin-top:40px">Run log</h3>
   <p style="color:#c3c8d6;margin-top:6px">Times are Mountain, taken from the machine's own activity log.</p>
   <ol class="rl">
@@ -191,6 +199,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
     <li><time datetime="2026-12-01T20:32">Dec 1, 8:32 PM</time><span>Hardware Excursions latents encoded with SAME-S (3 minutes 26 seconds). Checkpoint watcher started for the Atman run.</span></li>
     <li><time datetime="2026-12-01T20:36">Dec 1, 8:36 PM</time><span>The Shadowlands latents encoding (about 2 minutes).</span></li>
     <li><time datetime="2026-12-01T21:16">Dec 1, 9:16 PM</time><span>This page went live.</span></li>
+    <li><time datetime="2026-12-01T21:36">Dec 1, 9:36 PM</time><span>Training in progress across the local GPU and rented servers. First lessons added above.</span></li>
   </ol>
   <p class="note">This is my first week training adapters, and I would rather show you real first runs than a polished story. I come at it as a mastering engineer: I know what these records should sound like, so I can hear exactly what the model keeps and what it loses.</p>
 </div></section>
