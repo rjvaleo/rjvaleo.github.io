@@ -671,3 +671,6 @@ button.rx-card:hover .go{background:var(--acc);color:#0a0a0c}
 @media (max-width:900px){.wkp{display:none}.nav .wk>a:before{display:none}.nav .wk>a{margin-right:0}.nav .m3d{display:inline-block}}
 @media (max-width:560px){.nav nav{gap:16px}.nav nav>a:not(.cta),.nav .wk>a{display:inline-block!important}}
 
+
+@media (min-width:561px) and (max-width:1240px){.nav nav a.rjv{display:none}}
+@media (max-width:560px){.nav nav a.rjv{padding:0 6px!important;line-height:0}.nav nav a.rjv svg{width:20px;height:20px}}
