@@ -80,6 +80,7 @@ td:first-child{font-weight:620}
 .plan{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.plan li{counter-increment:p;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 15px;font-size:15.5px;color:#c3c8d6;line-height:1.4}.plan li:before{content:counter(p);display:block;font-family:BG;font-weight:700;font-size:20px;color:var(--wt);margin-bottom:4px}.plan b{display:block;color:#fff;font-family:BG;font-size:18px;font-stretch:90%;margin-bottom:2px}@media(max-width:900px){.plan{grid-template-columns:1fr 1fr}}
 .learn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.learn div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px 17px}.learn b{display:block;font-family:BG;font-size:19px;font-stretch:90%;color:#fff;margin-bottom:5px}.learn p{font-size:15.5px;color:#c3c8d6;line-height:1.45}.learn time{display:block;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--acc);margin-top:9px}@media(max-width:900px){.learn{grid-template-columns:1fr}}
 .h3{font-size:28px;margin:46px 0 10px}.h4{font-family:BG;font-weight:680;font-stretch:90%;font-size:20px;margin:26px 0 4px;color:#fff}.bd{color:#c9cedb;max-width:54em;margin-top:8px}.bd code,.tw code,.ul code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:#1b2030;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#c9d0ff}.tw{overflow-x:auto;margin-top:12px}.tw table{margin-top:0;min-width:640px}.ul{margin:10px 0 0 0;list-style:none;max-width:54em}.ul li{position:relative;padding:5px 0 5px 18px;color:#c9cedb}.ul li:before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--acc)}.cap{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.55;background:#0e1118;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:#c9d0ff;margin-top:12px;max-width:54em;overflow-wrap:anywhere}.st.d{background:rgba(143,157,255,.16);color:var(--acc)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;align-items:start}.shots img{border-radius:12px;border:1px solid var(--line);height:auto}.shots figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}@media(max-width:900px){.shots{grid-template-columns:1fr}}
 .note{margin-top:22px;background:var(--surf);border:1px solid var(--line);border-left:3px solid var(--wt);border-radius:10px;padding:16px 18px;color:#d5d9e4;max-width:52em}
 
 /* tools */
@@ -107,7 +108,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 </head>
 <body>
 <!-- To move the finish time, change data-due (ISO time with the -07:00 offset) and data-asof. -->
-<div class="wip" id="wip" data-due="2026-12-02T18:00:00-07:00" data-due-label="Wednesday, December 2, 6:00 PM Mountain" data-asof="December 1, 2026, 9:57 PM Mountain"><div class="w"><span><b>Work in progress.</b> As of <span id="asof"></span>, this is the alpha plan. The first small adapters have finished and nobody has judged them by ear yet. Target for the finished write-up: <span id="duel"></span>.</span><span class="cd" id="cd" aria-live="off"></span></div></div>
+<div class="wip" id="wip" data-due="2026-12-02T18:00:00-07:00" data-due-label="Wednesday, December 2, 6:00 PM Mountain" data-asof="December 2, 2026, 12:03 AM Mountain"><div class="w"><span><b>Work in progress.</b> As of <span id="asof"></span>, this is the alpha plan. Small and Medium adapters have finished and their clips are rendered. The listening write-up is next. Target for the finished write-up: <span id="duel"></span>.</span><span class="cd" id="cd" aria-live="off"></span></div></div>
 <div class="w">
   <div class="top">
     <b><i></i>Richard J. Valeo</b>
@@ -144,7 +145,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 <section id="training" data-section="training"><div class="w">
   <h2>Teaching Stable Audio 3 my records</h2>
   <p class="sub">I had run your open models for months, but I had never trained a LoRA. Your posting was the push. I am training one adapter per record, on my own finished masters, so each adapter learns the sound of one record. This is the working write-up. It has everything in it, including what I don't know yet.</p>
-  <p class="live"><i></i><span><b>Where it stands.</b> December 1, 2026, 9:57 PM Mountain: two small-model adapters have finished in the cloud, two more are training, and six runs on the Medium model launched at 9:43 PM. Nobody has judged a cloud clip by ear yet, me included.</span></p>
+  <p class="live"><i></i><span><b>Where it stands.</b> December 2, 2026, 12:03 AM Mountain: the first Medium-model adapters have finished and their demo clips are rendered, for Mission To Mars and The Shadowlands. The dashboard counts 25 runs and 306 demo clips. The tables below are from 9:57 PM and I have not written up a listening verdict yet.</span></p>
 
   <div class="cs">
     <div>
@@ -166,6 +167,20 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
       <img src="img/gpu-log-2026-12-01-2117.jpg" alt="One hour of GPU load, GPU memory, power and temperature on the training PC" style="height:auto">
       <figcaption>The training PC, captured December 1, 2026 at 9:17 PM Mountain. One hour of the RTX 3060: load near the top, memory up to 11 of 12 GB, power held under the cap, temperature peaking at 72 °C. The monitor is part of the PC Controller I built.</figcaption>
     </figure>
+  </div>
+
+  <h3 class="h3">The dashboard I watch it on</h3>
+  <p class="bd">I built a page on the training PC that reads the folders on disk every few seconds, so I can see the whole pipeline and play every clip that comes out. As of December 2, 12:03 AM Mountain it counts:</p>
+  <ul class="ul">
+    <li>233 source files in the library, 214.6 minutes of audio.</li>
+    <li>45 mixes chosen for training, 84.7 minutes.</li>
+    <li>9,054 training clips in 72 sets.</li>
+    <li>25 training runs so far.</li>
+    <li>56 adapter files and 306 demo clips.</li>
+  </ul>
+  <div class="shots">
+    <figure><img src="img/dash-overview-2026-12-02-0002.jpg" alt="The training dashboard overview: pipeline counts, graphics card state and the latest run" loading="lazy"><figcaption>Overview, captured December 2, 2026 at 12:02 AM Mountain. The local card is idle because the runs are in the cloud.</figcaption></figure>
+    <figure><img src="img/dash-clips-2026-12-02-0003.jpg" alt="The demo clips page: for each prompt, the stock model and the adapter at several strengths, in fast and slow renders" loading="lazy"><figcaption>Demo clips from the Medium-model run on Mission To Mars, captured at 12:03 AM. Each prompt is rendered with no adapter, then with the adapter at 100%, 85% and 70%, in an 8-step and a 50-step render.</figcaption></figure>
   </div>
 
   <h3 class="h3">The model and the method</h3>
@@ -307,6 +322,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
     <li><time datetime="2026-12-01T21:30">9:30 PM</time><span>Four small-model runs launched in parallel on rented A10G GPUs.</span></li>
     <li><time datetime="2026-12-01T21:43">9:43 PM</time><span>Six Medium-model runs launched, the last by 9:48 PM.</span></li>
     <li><time datetime="2026-12-01T21:57">9:57 PM</time><span>Hardware Excursions and The Shadowlands small adapters finished, about 17 minutes of training each.</span></li>
+    <li><time datetime="2026-12-02T00:03">12:03 AM, Dec 2</time><span>Medium-model demo clips are in for Mission To Mars and The Shadowlands. Dashboard count: 25 runs, 56 adapter files, 306 demo clips.</span></li>
   </ol>
   <p class="note">This is my first week training adapters, and I would rather show you real first runs than a polished story. I come at it as a mastering engineer: I know what these records should sound like, so I can hear exactly what the model keeps and what it loses.</p>
 </div></section>
