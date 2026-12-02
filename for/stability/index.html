@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<script>if(/thedigitalpolymath[.]com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","G-C206274WSE",{content_group:(function(){var h=location.hostname.replace(/^www[.]/,""),a=location.pathname.split("/")[1]||"",A={"":"Home",articles:"Articles",sidewinder:"SideWinder","M-Reborn":"M Reborn","idMLab-Pro":"idMLab Pro","Recycle-Reborn":"Recycle Reborn","scale-sequencer":"Scale Sequencer",Starfield:"Starfields","enterprise-viewscreen":"Viewscreen",cat_runner:"Lode Purrer","ship-screens":"Ship Data Screens",rack:"prism-fx rack","multigrainlive-tour":"MultiGrainLive","for":"Company pages","bob-site":"Bob Reese site","Crocs-PM":"Crocs microsite","drive-centric":"Drive Centric microsite","one-stream":"OneStream microsite","ai-delivery":"AI delivery microsite","rj-polymath-site":"Old polymath site"},P={"index.html":"Home","work.html":"Work","map.html":"Work","experiments.html":"Experiments","about.html":"About","career.html":"CV","contact.html":"Contact","how-i-work.html":"How I work"};O=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};if(h!=="thedigitalpolymath.com")return "Pitch: "+h.split(".")[0];if(O(A,a))return A[a];if(/^case-/.test(a))return "Case studies";return O(P,a)?P[a]:"Other pages"})()});var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-C206274WSE";document.head.appendChild(s)}</script>
+<title>For Stability AI: a musician who builds | Richard J. Valeo</title>
+<meta name="description" content="Stable Audio 3 learning my own records, the tools I built around it, and thirty years of releases. By Richard J. Valeo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230a0a0c%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%238f9dff%27/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/bg.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:BG;src:url(../../assets/fonts/bg.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:IT;src:url(../../assets/fonts/it.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#0b0d12;--surf:#12151d;--line:#232836;--paper:#eef0f4;--muted:#9aa1b2;--acc:#8f9dff;--ok:#5fd08f;--wt:#f0b35a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:IT,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.w{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:BG,IT,sans-serif;font-weight:720;letter-spacing:-.03em;line-height:1;font-stretch:86%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 0;font-size:15px;color:var(--muted)}
+.top b{font-family:BG;font-size:19px;color:var(--paper);display:flex;align-items:center;gap:10px}
+.top b i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:block}
+.top a{text-decoration:none;border-bottom:1px solid var(--line)}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.02fr 1fr;gap:44px;align-items:center;padding:34px 0 64px}
+.q{font-size:15.5px;color:var(--muted);border-left:2px solid var(--acc);padding-left:12px;margin-bottom:20px;max-width:30em}
+h1{font-size:clamp(50px,6.9vw,98px);line-height:.9}
+h1 span{color:var(--acc)}
+.hero p.l{font-size:20px;line-height:1.45;color:#cfd4e0;margin:22px 0 26px;max-width:29em}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font-family:BG;font-weight:650;font-size:16px;text-decoration:none;border-radius:99px;padding:12px 20px;border:1px solid var(--line);background:var(--surf)}
+.btn.p{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;transform:rotate(-2deg)}
+.wall img{aspect-ratio:1;object-fit:cover;border-radius:6px;width:100%;transition:transform .25s}
+.wall img:hover{transform:scale(1.06) rotate(2deg)}
+.wall figcaption{grid-column:1/-1;font-size:13.5px;color:var(--muted);margin-top:6px}
+
+section{padding:70px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(34px,4.6vw,58px);margin-bottom:12px}
+.sub{color:#c3c8d6;max-width:44em;margin-bottom:30px;font-size:18px}
+
+/* listen */
+.listen{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rec{background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rec iframe{width:100%;height:120px;border:0;display:block;background:#1a1d27}
+.rec div{padding:14px 16px 16px}
+.rec h3{font-size:22px;margin-bottom:4px}
+.rec p{font-size:15px;color:var(--muted);line-height:1.45}
+.tag{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#1b2030;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#c9d0ff}
+
+/* case study */
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.cs figure img{border-radius:12px;border:1px solid var(--line)}
+.cs figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:22px}
+.facts div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.facts b{display:block;font-family:BG;font-stretch:84%;font-size:30px;line-height:1;color:var(--acc);letter-spacing:-.02em}
+.facts span{font-size:14.5px;color:var(--muted);line-height:1.35;display:block;margin-top:5px}
+.steps{list-style:none;counter-reset:s;margin-top:6px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;padding:15px 0;border-top:1px solid var(--line)}
+.steps li:before{content:counter(s);font-family:BG;font-weight:700;font-size:20px;width:34px;height:34px;border-radius:50%;background:var(--surf);border:1px solid var(--line);display:grid;place-items:center;color:var(--acc)}
+.steps b{font-family:BG;font-size:19px;font-stretch:90%;display:block;margin-bottom:2px}
+.steps span{color:#c3c8d6;font-size:16px}
+table{width:100%;border-collapse:collapse;margin-top:26px;font-size:16px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:BG;font-weight:650;color:var(--muted);font-size:14.5px}
+td:first-child{font-weight:620}
+.st{display:inline-block;font-size:13.5px;font-weight:650;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.st.y{background:rgba(95,208,143,.14);color:var(--ok)}
+.st.n{background:rgba(240,179,90,.14);color:var(--wt)}
+.live{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(95,208,143,.08);border:1px solid rgba(95,208,143,.35);border-radius:10px;padding:11px 15px;margin-bottom:26px;font-size:15.5px;color:#d5e9dd;max-width:52em}.live i{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none;animation:pu 1.6s infinite}@keyframes pu{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.live i{animation:none}}
+.note{margin-top:22px;background:var(--surf);border:1px solid var(--line);border-left:3px solid var(--wt);border-radius:10px;padding:16px 18px;color:#d5d9e4;max-width:52em}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.tool{background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;display:block}
+.tool img{width:100%;height:210px;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
+.tool div{padding:16px 18px 18px}
+.tool h3{font-size:24px;margin-bottom:5px}
+.tool p{font-size:15.5px;color:#c3c8d6;line-height:1.45}
+.tool u{display:inline-block;margin-top:9px;font-family:BG;font-weight:650;font-size:15px;color:var(--acc);text-decoration:none}
+
+/* catalog */
+.cat{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.cat h3{font-size:21px;padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.cat ul{list-style:none}
+.cat li{padding:6px 0;color:#d5d9e4;font-size:16px;line-height:1.4}
+.cat li b{font-weight:650;color:#fff}
+.end{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center}
+.end p{font-size:19px;color:#cfd4e0;max-width:30em;margin-bottom:22px}
+.end img{border-radius:14px;border:1px solid var(--line)}
+footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px solid var(--line)}
+@media(max-width:900px){.hero,.cs,.end{grid-template-columns:1fr}.listen,.cat{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.wall{transform:none}table{font-size:15px}th:nth-child(3),td:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wall img{transition:none}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top">
+    <b><i></i>Richard J. Valeo</b>
+    <nav><a href="#listen" data-ga="nav-listen">Listen</a><a href="#training" data-ga="nav-training">The training</a><a href="#tools" data-ga="nav-tools">Tools</a><a href="#catalog" data-ga="nav-catalog">Catalog</a><a href="mailto:rjvaleo@gmail.com?subject=Creative%20Technologist%2C%20Audio" data-ga="nav-email">rjvaleo@gmail.com</a></nav>
+  </div>
+
+  <header class="hero" data-section="hero">
+    <div>
+      <p class="q">For the Creative team at Stability AI. Your posting opens with &ldquo;a musician who builds.&rdquo;</p>
+      <h1>A musician <span>who builds.</span></h1>
+      <p class="l">Hi, I'm Richard. I have been releasing electronic music since 1992, and I build the audio tools I wish I had. This week I am teaching Stable Audio 3 what my own records sound like. This page shows where that stands.</p>
+      <div class="btns"><a class="btn p" href="#training" data-ga="hero-training">See the training</a><a class="btn" href="#listen" data-ga="hero-listen">Hear the records</a></div>
+    </div>
+    <figure class="wall">
+      <img src="img/september.jpg" alt="September, 2003"><img src="img/atman.jpg" alt="Atman, 2010"><img src="img/shadow.jpg" alt="Shadowlands EP, 2006"><img src="img/mars.jpg" alt="Mission To Mars, 2007">
+      <img src="img/1971.jpg" alt="1971, 2008"><img src="img/orbits.jpg" alt="Orbits Decaying, 2009"><img src="img/prog.jpg" alt="Programmatic Responses, 2009"><img src="img/seeds.jpg" alt="A Scattering of Seeds, 2010">
+      <img src="img/split.jpg" alt="Split with Acustic, 2002"><img src="img/hx2.jpg" alt="The Hardware Excursions Volume Two, 2010"><img src="img/sunrise.jpg" alt="Sunrise, 1997"><img src="img/bright.jpg" alt="Bright Lights, Big City, 2009">
+      <img src="img/anom.jpg" alt="Anomolies, 1997"><img src="img/ee.jpg" alt="Electronic Ethics, 1998"><img src="img/rdf.jpg" alt="R D F, 1998"><img src="img/perc.jpg" alt="Perceptions, 1992">
+      <figcaption>Sixteen of my releases, 1992 to 2010.</figcaption>
+    </figure>
+  </header>
+</div>
+
+<section id="listen" data-section="listen"><div class="w">
+  <h2>Start with the source</h2>
+  <p class="sub">These are three of the records the model is learning from. I wrote, recorded and mastered all of them. Press play on any one.</p>
+  <div class="listen">
+    <div class="rec"><iframe title="Atman on Bandcamp" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=1780218974/size=large/bgcol=12151d/linkcol=8f9dff/tracklist=false/artwork=small/transparent=true/"></iframe><div><h3>Atman</h3><p>RJ Valeo, Io Records, 2010. IDM, techno and ambient, recorded in Brooklyn and Atlanta.</p><p style="margin-top:8px"><span class="tag">atmanlp</span></p></div></div>
+    <div class="rec"><iframe title="The Shadowlands on Bandcamp" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=650924771/size=large/bgcol=12151d/linkcol=8f9dff/tracklist=false/artwork=small/transparent=true/"></iframe><div><h3>The Shadowlands</h3><p>Isomer Transition, 2020. Dub techno, recordings from 2003 to 2017.</p><p style="margin-top:8px"><span class="tag">isosl</span></p></div></div>
+    <div class="rec"><iframe title="Mission To Mars on Bandcamp" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=2753428931/size=large/bgcol=12151d/linkcol=8f9dff/tracklist=false/artwork=small/transparent=true/"></iframe><div><h3>Mission To Mars</h3><p>Isomer Transition, Moodgadget, 2007. Minimal techno.</p><p style="margin-top:8px"><span class="tag">isomm</span></p></div></div>
+  </div>
+</div></section>
+
+<section id="training" data-section="training"><div class="w">
+  <h2>Teaching Stable Audio 3 my records</h2>
+  <p class="sub">I had run your open models for months, but I had never trained a LoRA. Your posting was the push. I started this week, on the PC under my desk, with my own masters as the training set.</p>
+  <p class="live"><i></i><span><b>Live page, updated as the runs finish.</b> Last update: December 1, 2026. Audio from the trained models and the full write-up of what I learned land here this week.</span></p>
+  <div class="cs">
+    <div>
+      <div class="facts">
+        <div><b>12 GB</b><span>one RTX 3060, with a software power cap so it can run all night</span></div>
+        <div><b>3,000</b><span>steps per run, with a checkpoint every 500 to compare by ear</span></div>
+        <div><b>1 record</b><span>per LoRA, each with its own trigger tag</span></div>
+        <div><b>Small</b><span>Stable Audio 3 small-music-base, on SAME-S latents</span></div>
+      </div>
+      <ol class="steps">
+        <li><div><b>Build the set from the masters</b><span>One script turns a folder of 24-bit masters into a dataset: clips, a trigger tag for the record and a genre line.</span></div></li>
+        <li><div><b>Caption what is really there</b><span>Captions follow one structure, so the model learns my vocabulary: track type, vocal type, genre, instruments and where in the track the clip sits.</span></div></li>
+        <li><div><b>Encode once</b><span>Every clip is pre-encoded to latents first. On a 12 GB card that is the difference between training and waiting.</span></div></li>
+        <li><div><b>Train and checkpoint</b><span>Each run is named, logged with its purpose and saved every 500 steps.</span></div></li>
+        <li><div><b>Listen</b><span>A watcher renders the same prompts at every checkpoint, so I hear the record arrive, or hear it overfit.</span></div></li>
+      </ol>
+    </div>
+    <figure>
+      <img src="img/pc-sounds.jpg" alt="The PC Controller I built: a prompt box, a model picker and a wall of generated waveforms" width="1200" height="750">
+      <figcaption>The PC Controller, which I built to run the lab from my Mac. Every sound is saved with its prompt, seed and model.</figcaption>
+    </figure>
+  </div>
+  <table>
+    <thead><tr><th>Record</th><th>Released</th><th>Trigger tag</th><th>Where it stands</th></tr></thead>
+    <tbody>
+      <tr><td>Atman</td><td>Io Records, 2010</td><td><span class="tag">atmanlp</span></td><td><span class="st y">Training</span> Dataset built from the 24-bit masters. Checkpoints rendering.</td></tr>
+      <tr><td>The Shadowlands</td><td>2020</td><td><span class="tag">isosl</span></td><td><span class="st n">Queued</span> Dataset built, latents encoded.</td></tr>
+      <tr><td>Hardware Excursions</td><td>2009</td><td><span class="tag">isohx</span></td><td><span class="st n">Queued</span> Dataset built, latents encoded.</td></tr>
+      <tr><td>Mission To Mars</td><td>Moodgadget, 2007</td><td><span class="tag">isomm</span></td><td><span class="st n">Queued</span> Dataset built from the masters.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">This is my first week training adapters, and I would rather show you real first runs than a polished story. I come at it as a mastering engineer: I know what these records should sound like, so I can hear exactly what the model keeps and what it loses.</p>
+</div></section>
+
+<section id="tools" data-section="tools"><div class="w">
+  <h2>Tools I built because I wanted them</h2>
+  <p class="sub">All of these run. Open any one.</p>
+  <div class="tools">
+    <a class="tool" href="https://thedigitalpolymath.com/multigrainlive-tour/" data-ga="tool-mgl"><img src="img/mgl-grain.jpg" alt="MultiGrainLive grain view" loading="lazy"><div><h3>MultiGrainLive</h3><p>A granular audio editor with a Rust core and a web UI. Sounds from the lab drop straight into its grain, chop and edit tools.</p><u>Take the tour</u></div></a>
+    <a class="tool" href="https://thedigitalpolymath.com/M-Reborn/" data-ga="tool-m-reborn"><img src="img/mclone.jpg" alt="M Reborn, my rebuild of the algorithmic composer M" loading="lazy" style="object-fit:contain;background:#0e1016"><div><h3>M Reborn</h3><p>My rebuild of M, the classic algorithmic composer from the 1980s. It runs as a plugin, standalone and in the browser.</p><u>Play it in the browser</u></div></a>
+    <a class="tool" href="https://thedigitalpolymath.com/rack/" data-ga="tool-hyper-efx"><img src="img/fx-rack.jpg" alt="Hyper EFX rack" loading="lazy" style="object-fit:contain;background:#0e1016"><div><h3>Hyper EFX</h3><p>86 audio effects and a granular sound engine in the spirit of Hyperprism, written in Rust for native apps and the browser.</p><u>Open the rack</u></div></a>
+    <a class="tool" href="https://rjvaleo.github.io/Recycle-Reborn/" data-ga="tool-recycle"><img src="img/recycle.jpg" alt="Recycle Reborn waveform view" loading="lazy"><div><h3>Recycle Reborn</h3><p>An open-source beat slicer in the browser, with its own AIFF parser because Chrome's decoder got my old files wrong.</p><u>Slice something</u></div></a>
+  </div>
+  <p style="margin-top:22px;color:#c3c8d6">The generative side has its own write-up: <a href="https://thedigitalpolymath.com/case-sound-lab.html" data-ga="tool-sound-lab">the AI sound lab case study</a>.</p>
+</div></section>
+
+<section id="catalog" data-section="catalog"><div class="w">
+  <h2>Thirty years of putting it out there</h2>
+  <p class="sub">I started on an Amiga A500 in 1989. Since then, as RJ Valeo, Isomer Transition and Transelectronic Theory:</p>
+  <div class="cat">
+    <div><h3>Records</h3><ul>
+      <li><b>September</b>, the first release on Type, 2003</li>
+      <li><b>Split with Acustic</b>, Hobby Industries, 2002</li>
+      <li><b>Shadowlands EP</b>, Future Days, 2006</li>
+      <li><b>Mission To Mars</b> and <b>1971</b>, Moodgadget</li>
+      <li><b>Orbits Decaying</b>, Archipel, 2009</li>
+      <li><b>Atman</b>, Io Records, 2010</li>
+      <li><b>San Pellegrino</b>, Anozer, 2013</li>
+    </ul></div>
+    <div><h3>Heard on</h3><ul>
+      <li><b>Fabric 46</b>, mixed by Claude VonStroke</li>
+      <li><b>Fabric 49</b>, mixed by Magda</li>
+      <li><b>BBC Radio 1</b>, The Breezeblock with Mary Anne Hobbs</li>
+      <li><b>The Wire Tapper 20</b></li>
+      <li><b>Resident Advisor</b> podcast RA.245</li>
+    </ul></div>
+    <div><h3>Mastered for others</h3><ul>
+      <li><b>Goldmund</b>, Corduroy Road, Type</li>
+      <li><b>Khonnor</b>, Handwriting, Type</li>
+      <li><b>Julien Neto</b>, Le Fumeur De Ciel, Type</li>
+      <li><b>Keith Kenniff</b>, Branches, Village Green</li>
+    </ul></div>
+  </div>
+  <p style="margin-top:28px"><a class="btn" href="https://rjvaleo.com/" data-ga="catalog-rjvaleo">Play the whole catalog at rjvaleo.com</a></p>
+</div></section>
+
+<section data-section="contact"><div class="w end">
+  <div>
+    <h2>Let's make some noise</h2>
+    <p>I also made the video for an Atman track with Deforum, ran a festival in Bushwick, and spent a year as a Senior Audio Producer at Meta. I am happy to walk through any of it, or to just play you things.</p>
+    <div class="btns"><a class="btn p" href="mailto:rjvaleo@gmail.com?subject=Creative%20Technologist%2C%20Audio" data-ga="contact-email">rjvaleo@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/rjvaleo" data-ga="contact-linkedin">LinkedIn</a><a class="btn" href="https://thedigitalpolymath.com/" data-ga="contact-polymath">The Digital Polymath</a></div>
+  </div>
+  <img src="img/deforum.jpg" alt="A frame from the Deforum video for When Things Weren't So Complicated, from Atman" loading="lazy">
+</div></section>
+
+<div class="w"><footer>Richard J. Valeo, Georgetown, Colorado. Made for the Creative team at Stability AI. Not affiliated with Stability AI.</footer></div>
+<script>
+document.addEventListener("click",function(e){var a=e.target.closest("[data-ga]");if(a&&window.gtag){var s=a.closest("[data-section]");gtag("event","ui_click",{control:a.getAttribute("data-ga"),section:s?s.getAttribute("data-section"):"top"})}});
+if("IntersectionObserver" in window){var seen={},io=new IntersectionObserver(function(es){es.forEach(function(x){var n=x.target.getAttribute("data-section");if(x.isIntersecting&&!seen[n]){seen[n]=1;if(window.gtag)gtag("event","view_section",{section:n})}})},{threshold:.35});document.querySelectorAll("[data-section]").forEach(function(s){io.observe(s)})}
+</script>
+</body>
+</html>
