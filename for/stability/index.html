@@ -62,6 +62,7 @@ h2{font-size:clamp(34px,4.6vw,58px);margin-bottom:12px}
 .facts div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .facts b{display:block;font-family:BG;font-stretch:84%;font-size:30px;line-height:1;color:var(--acc);letter-spacing:-.02em}
 .facts span{font-size:14.5px;color:var(--muted);line-height:1.35;display:block;margin-top:5px}
+.rl{list-style:none;margin-top:26px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.rl li{display:grid;grid-template-columns:170px 1fr;gap:14px;padding:11px 16px;border-top:1px solid var(--line);font-size:15.5px;color:#d5d9e4}.rl li:first-child{border-top:0}.rl time{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:var(--acc);padding-top:2px}@media(max-width:900px){.rl li{grid-template-columns:1fr;gap:2px}}
 .steps{list-style:none;counter-reset:s;margin-top:6px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;padding:15px 0;border-top:1px solid var(--line)}
 .steps li:before{content:counter(s);font-family:BG;font-weight:700;font-size:20px;width:34px;height:34px;border-radius:50%;background:var(--surf);border:1px solid var(--line);display:grid;place-items:center;color:var(--acc)}
@@ -137,7 +138,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 <section id="training" data-section="training"><div class="w">
   <h2>Teaching Stable Audio 3 my records</h2>
   <p class="sub">I had run your open models for months, but I had never trained a LoRA. Your posting was the push. I started this week, on the PC under my desk, with my own masters as the training set.</p>
-  <p class="live"><i></i><span><b>Live page, updated as the runs finish.</b> Last update: December 1, 2026. Audio from the trained models and the full write-up of what I learned land here this week.</span></p>
+  <p class="live"><i></i><span><b>Live page, updated as the runs finish.</b> Last update: December 1, 2026, 9:20 PM Mountain. Audio from the trained models and the full write-up of what I learned land here this week.</span></p>
   <div class="cs">
     <div>
       <div class="facts">
@@ -155,8 +156,8 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
       </ol>
     </div>
     <figure>
-      <img src="img/pc-sounds.jpg" alt="The PC Controller I built: a prompt box, a model picker and a wall of generated waveforms" width="1200" height="750">
-      <figcaption>The PC Controller, which I built to run the lab from my Mac. Every sound is saved with its prompt, seed and model.</figcaption>
+      <img src="img/gpu-log-2026-12-01-2117.jpg" alt="One hour of GPU load, GPU memory, power and temperature on the training PC" style="height:auto">
+      <figcaption>The training PC, captured December 1, 2026 at 9:17 PM Mountain. One hour of the RTX 3060: load near the top, memory up to 11 of 12 GB, power held under the cap, temperature peaking at 72 °C. The monitor is part of the PC Controller I built.</figcaption>
     </figure>
   </div>
   <table>
@@ -168,6 +169,17 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
       <tr><td>Mission To Mars</td><td>Moodgadget, 2007</td><td><span class="tag">isomm</span></td><td><span class="st n">Queued</span> Dataset built from the masters.</td></tr>
     </tbody>
   </table>
+  <h3 style="font-size:26px;margin-top:40px">Run log</h3>
+  <p style="color:#c3c8d6;margin-top:6px">Times are Mountain, taken from the machine's own activity log.</p>
+  <ol class="rl">
+    <li><time datetime="2026-12-01T20:22">Dec 1, 8:22 PM</time><span>Software power cap set on the GPU.</span></li>
+    <li><time datetime="2026-12-01T20:23">Dec 1, 8:23 PM</time><span>Datasets built for Hardware Excursions (27 seconds) and The Shadowlands (21 seconds).</span></li>
+    <li><time datetime="2026-12-01T20:28">Dec 1, 8:28 PM</time><span>Dataset built for Mission To Mars from the masters (24 seconds).</span></li>
+    <li><time datetime="2026-12-01T20:30">Dec 1, 8:30 PM</time><span>Atman: arrangement pass over the 24-bit masters, then the dataset build (58 seconds).</span></li>
+    <li><time datetime="2026-12-01T20:32">Dec 1, 8:32 PM</time><span>Hardware Excursions latents encoded with SAME-S (3 minutes 26 seconds). Checkpoint watcher started for the Atman run.</span></li>
+    <li><time datetime="2026-12-01T20:36">Dec 1, 8:36 PM</time><span>The Shadowlands latents encoding (about 2 minutes).</span></li>
+    <li><time datetime="2026-12-01T21:16">Dec 1, 9:16 PM</time><span>This page went live.</span></li>
+  </ol>
   <p class="note">This is my first week training adapters, and I would rather show you real first runs than a polished story. I come at it as a mastering engineer: I know what these records should sound like, so I can hear exactly what the model keeps and what it loses.</p>
 </div></section>
 
