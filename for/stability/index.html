@@ -79,6 +79,7 @@ td:first-child{font-weight:620}
 .wip{position:sticky;top:0;z-index:20;background:#f0b35a;color:#17130a;font-size:15px;line-height:1.35}.wip .w{display:flex;gap:8px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}.wip b{font-family:BG;font-weight:720;font-stretch:88%;font-size:16px}.wip .cd{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:15px;background:#17130a;color:#f0b35a;border-radius:7px;padding:4px 10px;white-space:nowrap}
 .plan{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.plan li{counter-increment:p;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 15px;font-size:15.5px;color:#c3c8d6;line-height:1.4}.plan li:before{content:counter(p);display:block;font-family:BG;font-weight:700;font-size:20px;color:var(--wt);margin-bottom:4px}.plan b{display:block;color:#fff;font-family:BG;font-size:18px;font-stretch:90%;margin-bottom:2px}@media(max-width:900px){.plan{grid-template-columns:1fr 1fr}}
 .learn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.learn div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px 17px}.learn b{display:block;font-family:BG;font-size:19px;font-stretch:90%;color:#fff;margin-bottom:5px}.learn p{font-size:15.5px;color:#c3c8d6;line-height:1.45}.learn time{display:block;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--acc);margin-top:9px}@media(max-width:900px){.learn{grid-template-columns:1fr}}
+.h3{font-size:28px;margin:46px 0 10px}.h4{font-family:BG;font-weight:680;font-stretch:90%;font-size:20px;margin:26px 0 4px;color:#fff}.bd{color:#c9cedb;max-width:54em;margin-top:8px}.bd code,.tw code,.ul code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:#1b2030;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#c9d0ff}.tw{overflow-x:auto;margin-top:12px}.tw table{margin-top:0;min-width:640px}.ul{margin:10px 0 0 0;list-style:none;max-width:54em}.ul li{position:relative;padding:5px 0 5px 18px;color:#c9cedb}.ul li:before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--acc)}.cap{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.55;background:#0e1118;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:#c9d0ff;margin-top:12px;max-width:54em;overflow-wrap:anywhere}.st.d{background:rgba(143,157,255,.16);color:var(--acc)}
 .note{margin-top:22px;background:var(--surf);border:1px solid var(--line);border-left:3px solid var(--wt);border-radius:10px;padding:16px 18px;color:#d5d9e4;max-width:52em}
 
 /* tools */
@@ -106,7 +107,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 </head>
 <body>
 <!-- To move the finish time, change data-due (ISO time with the -07:00 offset) and data-asof. -->
-<div class="wip" id="wip" data-due="2026-12-02T18:00:00-07:00" data-due-label="Wednesday, December 2, 6:00 PM Mountain" data-asof="December 1, 2026, 9:36 PM Mountain"><div class="w"><span><b>Work in progress.</b> As of <span id="asof"></span>, this is the alpha plan. No model is trained yet. Target for the finished write-up: <span id="duel"></span>.</span><span class="cd" id="cd" aria-live="off"></span></div></div>
+<div class="wip" id="wip" data-due="2026-12-02T18:00:00-07:00" data-due-label="Wednesday, December 2, 6:00 PM Mountain" data-asof="December 1, 2026, 9:57 PM Mountain"><div class="w"><span><b>Work in progress.</b> As of <span id="asof"></span>, this is the alpha plan. The first small adapters have finished and nobody has judged them by ear yet. Target for the finished write-up: <span id="duel"></span>.</span><span class="cd" id="cd" aria-live="off"></span></div></div>
 <div class="w">
   <div class="top">
     <b><i></i>Richard J. Valeo</b>
@@ -132,7 +133,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 
 <section id="listen" data-section="listen"><div class="w">
   <h2>Start with the source</h2>
-  <p class="sub">These are three of the records the model is learning from. I wrote, recorded and mastered all of them. Press play on any one.</p>
+  <p class="sub">These are three of the six records the model is learning from. I wrote, recorded and mastered all of them. Press play on any one.</p>
   <div class="listen">
     <div class="rec"><iframe title="Atman on Bandcamp" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=1780218974/size=large/bgcol=12151d/linkcol=8f9dff/tracklist=false/artwork=small/transparent=true/"></iframe><div><h3>Atman</h3><p>RJ Valeo, Io Records, 2010. IDM, techno and ambient, recorded in Brooklyn and Atlanta.</p><p style="margin-top:8px"><span class="tag">atmanlp</span></p></div></div>
     <div class="rec"><iframe title="The Shadowlands on Bandcamp" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=650924771/size=large/bgcol=12151d/linkcol=8f9dff/tracklist=false/artwork=small/transparent=true/"></iframe><div><h3>The Shadowlands</h3><p>Isomer Transition, 2020. Dub techno, recordings from 2003 to 2017.</p><p style="margin-top:8px"><span class="tag">isosl</span></p></div></div>
@@ -142,30 +143,23 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 
 <section id="training" data-section="training"><div class="w">
   <h2>Teaching Stable Audio 3 my records</h2>
-  <p class="sub">I had run your open models for months, but I had never trained a LoRA. Your posting was the push. I started this week, on the PC under my desk, with my own masters as the training set.</p>
-  <p class="live"><i></i><span><b>Where it stands right now.</b> December 1, 2026, 9:36 PM Mountain: the datasets are built and training is in progress, on the local GPU and on rented servers. Nothing is trained to a finished state yet. I update this page as it moves.</span></p>
-  <h3 style="font-size:26px;margin-top:8px">The plan</h3>
-  <ol class="plan">
-    <li><b>Train</b>A first LoRA per record, to hear what the model picks up on its own.</li>
-    <li><b>Refine</b>Fix what the first pass gets wrong: the clips, the captions, the settings.</li>
-    <li><b>Label the parts</b>Mark each clip as intro, breakdown, full groove or outro.</li>
-    <li><b>Train again</b>See how much control over structure those labels give me. I don't know yet. That is the experiment.</li>
-  </ol>
-  <div style="height:30px"></div>
+  <p class="sub">I had run your open models for months, but I had never trained a LoRA. Your posting was the push. I am training one adapter per record, on my own finished masters, so each adapter learns the sound of one record. This is the working write-up. It has everything in it, including what I don't know yet.</p>
+  <p class="live"><i></i><span><b>Where it stands.</b> December 1, 2026, 9:57 PM Mountain: two small-model adapters have finished in the cloud, two more are training, and six runs on the Medium model launched at 9:43 PM. Nobody has judged a cloud clip by ear yet, me included.</span></p>
+
   <div class="cs">
     <div>
       <div class="facts">
-        <div><b>12 GB</b><span>one RTX 3060, with a software power cap so it can run all night</span></div>
-        <div><b>3,000</b><span>steps per run, with a checkpoint every 500 to compare by ear</span></div>
-        <div><b>1 record</b><span>per LoRA, each with its own trigger tag</span></div>
-        <div><b>Small</b><span>Stable Audio 3 small-music-base, on SAME-S latents</span></div>
+        <div><b>6 records</b><span>one dataset and one adapter each, 996 training clips in all</span></div>
+        <div><b>3 lanes</b><span>my own PC, a free Colab GPU and rented Hugging Face GPUs, at the same time</span></div>
+        <div><b>0.67 s</b><span>per step on a rented A10G, about twice my local card</span></div>
+        <div><b>$0.32</b><span>for a 1,500-step small-model adapter, 19 minutes of job time</span></div>
       </div>
-      <ol class="steps">
-        <li><div><b>Build the set from the masters</b><span>One script turns a folder of 24-bit masters into a dataset: clips, a trigger tag for the record and a genre line.</span></div></li>
-        <li><div><b>Caption what is really there</b><span>Captions follow one structure, so the model learns my vocabulary: track type, vocal type, genre, instruments and where in the track the clip sits.</span></div></li>
-        <li><div><b>Encode once</b><span>Every clip is pre-encoded to latents first. On a 12 GB card that is the difference between training and waiting.</span></div></li>
-        <li><div><b>Train and checkpoint</b><span>Each run is named, logged with its purpose and saved every 500 steps.</span></div></li>
-        <li><div><b>Listen</b><span>A watcher renders the same prompts at every checkpoint, so I hear the record arrive, or hear it overfit.</span></div></li>
+      <h3 class="h4" style="margin-top:6px">The plan</h3>
+      <ol class="plan" style="grid-template-columns:1fr 1fr">
+        <li><b>Train</b>A first LoRA per record, to hear what the model picks up on its own.</li>
+        <li><b>Refine</b>Fix what the first pass gets wrong: the clips, the captions, the settings.</li>
+        <li><b>Label the parts</b>Mark each clip as intro, breakdown, full groove or outro.</li>
+        <li><b>Train again</b>See how much control over structure those labels give me. I don't know yet. That is the experiment.</li>
       </ol>
     </div>
     <figure>
@@ -173,33 +167,146 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
       <figcaption>The training PC, captured December 1, 2026 at 9:17 PM Mountain. One hour of the RTX 3060: load near the top, memory up to 11 of 12 GB, power held under the cap, temperature peaking at 72 °C. The monitor is part of the PC Controller I built.</figcaption>
     </figure>
   </div>
-  <table>
-    <thead><tr><th>Record</th><th>Released</th><th>Trigger tag</th><th>Where it stands</th></tr></thead>
+
+  <h3 class="h3">The model and the method</h3>
+  <p class="bd">Stable Audio 3, from your public repository, pinned to commit <code>4007b6f</code> on Python 3.10. I am using two sizes so I can compare them on the same material.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Small (<code>small-music</code>)</th><th>Medium (<code>medium</code>)</th></tr></thead>
     <tbody>
-      <tr><td>Atman</td><td>Io Records, 2010</td><td><span class="tag">atmanlp</span></td><td><span class="st y">Test run</span> Dataset built from the 24-bit masters. First test run started.</td></tr>
-      <tr><td>The Shadowlands</td><td>2020</td><td><span class="tag">isosl</span></td><td><span class="st n">Queued</span> Dataset built, latents encoded.</td></tr>
-      <tr><td>Hardware Excursions</td><td>2009</td><td><span class="tag">isohx</span></td><td><span class="st n">Queued</span> Dataset built, latents encoded.</td></tr>
-      <tr><td>Mission To Mars</td><td>Moodgadget, 2007</td><td><span class="tag">isomm</span></td><td><span class="st n">Queued</span> Dataset built from the masters.</td></tr>
+      <tr><td>Longest output</td><td>2 minutes</td><td>6 minutes 20 seconds</td></tr>
+      <tr><td>Audio encoder</td><td>SAME-S</td><td>SAME-L</td></tr>
+      <tr><td>Needs Flash Attention</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Training memory, your figure</td><td>About 2.5 GB</td><td>About 6.5 GB</td></tr>
     </tbody>
-  </table>
-  <h3 style="font-size:26px;margin-top:40px">What I have learned so far</h3>
+  </table></div>
+  <ul class="ul">
+    <li><b>Training base.</b> Adapters train on the <code>-base</code> checkpoints (<code>small-music-base</code>, <code>medium-base</code>). I listen on the post-trained checkpoints at 8 steps, guidance scale 1, seed 11, 30 seconds.</li>
+    <li><b>Adapter.</b> Your <code>scripts/train_lora.py</code> with its defaults: rank 16, adapter type <code>dora-rows</code>, learning rate 1e-4, batch size 1. I add <code>--duration 30</code> and <code>--exclude seconds_total</code>. A checkpoint every 500 steps. Base weights stay frozen.</li>
+    <li><b>Pre-encoding.</b> Every clip goes through the audio encoder once and is stored as latents, so training never touches audio. The latents depend only on the audio, so I could replace the captions later without encoding again. I checked that the audio was identical by MD5. Small and Medium need separate encodings because the encoders differ.</li>
+  </ul>
+
+  <h3 class="h3">The data</h3>
+  <p class="bd">The source is my own finished masters. Each track is cut into 30-second windows that overlap by half. Each window is cleaned of DC offset and of rumble below 20 Hz, then brought to an even average level of -18 dBFS without clipping. The last 10% of each track's windows are held out, and any training window that overlaps them is dropped.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Record</th><th>Tracks</th><th>Training clips</th><th>Held out</th><th>Tag</th></tr></thead>
+    <tbody>
+      <tr><td>Forgotten Science</td><td></td><td>381</td><td></td><td><span class="tag">forgsci</span></td></tr>
+      <tr><td>Atman</td><td>10 (66 minutes)</td><td>214</td><td>24</td><td><span class="tag">atmanlp</span></td></tr>
+      <tr><td>Orbits Decaying</td><td>9 (51 minutes)</td><td>160</td><td>20</td><td><span class="tag">isotrans</span></td></tr>
+      <tr><td>Hardware Excursions</td><td>2</td><td>94</td><td>11</td><td><span class="tag">isohx</span></td></tr>
+      <tr><td>Mission To Mars</td><td>4</td><td>81</td><td>8</td><td><span class="tag">isomm</span></td></tr>
+      <tr><td>The Shadowlands</td><td>4</td><td>66</td><td>8</td><td><span class="tag">isosl</span></td></tr>
+    </tbody>
+  </table></div>
+  <h4 class="h4">Captions, version 2</h4>
+  <p class="bd">Each caption has five parts:</p>
+  <ul class="ul">
+    <li>An invented tag for the record.</li>
+    <li>An invented tag for the track, such as <code>isohx_t01</code>.</li>
+    <li>Fields the stock model already understands: track type, vocal type, genre, instruments.</li>
+    <li>The song title.</li>
+    <li>Words for what is happening in that part of the arrangement, such as "full groove" or "beatless intro". A script measures this from the audio.</li>
+  </ul>
+  <p class="bd">The first clip of each track gets the full caption. The rest get shuffled variants with parts dropped, so the adapter does not memorize one string.</p>
+  <p class="cap">isotrans, isotrans_t01, TrackType: Music, VocalType: Instrumental, Genre: Techno, Genre: Minimal Techno, Instruments: drum machine, synthesizer, sampler, Close to me, full groove, opening of the track</p>
+  <p class="bd">Version 1 had only the record tag and the generic fields. The change from version 1 to version 2 is the main variable I am testing on the small model.</p>
+
+  <h3 class="h3">Three lanes at once</h3>
+  <h4 class="h4">My PC: RTX 3060, 12 GB, Windows</h4>
+  <p class="bd">About 1.2 seconds per step on the small model. Windows needed a wrapper that forces data loading into the main process, and <code>--num_workers 0</code>.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Run</th><th>Data</th><th>Steps</th><th>State at 9:57 PM</th></tr></thead>
+    <tbody>
+      <tr><td><code>f1-fs-v1-small</code></td><td>Forgotten Science, v1 captions</td><td>2,000</td><td><span class="st y">Finished</span></td></tr>
+      <tr><td><code>f2-fs-v2-small</code></td><td>Forgotten Science, v2 captions</td><td>3,000 planned</td><td><span class="st n">Stopped</span> Checkpoints to 2,000. The log stopped at 9:25 PM near step 2,200. I don't know why yet.</td></tr>
+      <tr><td><code>a1-atman-v1-small</code></td><td>Atman</td><td>2,500 planned</td><td><span class="st d">Queued</span></td></tr>
+      <tr><td><code>i1-isomer-v1-small</code></td><td>Orbits Decaying</td><td>2,000 planned</td><td><span class="st d">Queued</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="bd">The <code>f2</code> run has stock-versus-adapter clips at steps 500, 1,000, 1,500 and 2,000 for four prompts. Before these, I made trial runs of up to 4,000 steps on an earlier album of mine to learn the tooling.</p>
+
+  <h4 class="h4">Colab: free tier, Tesla T4</h4>
+  <p class="bd">About 1.45 seconds per step, slower than my own card. Run <code>c1-fs-v1-small</code> (Forgotten Science, v1 captions, 2,000 steps) started about 8:47 PM. A queue behind it repeats the four v2 runs as a free backup.</p>
+
+  <h4 class="h4">Hugging Face Jobs: rented A10G, 24 GB</h4>
+  <p class="bd">I chose this over renting a machine elsewhere because my account, the model license and the token were already in place. $20 of prepaid credit. Each job starts in a plain Python 3.10 container, installs the trainer at the pinned commit, trains, renders stock-versus-adapter clips for two of the dataset's own captions, and saves checkpoints every five minutes.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Run</th><th>Record</th><th>Model</th><th>Steps</th><th>State at 9:57 PM</th></tr></thead>
+    <tbody>
+      <tr><td><code>c2-hx-v2-small</code></td><td>Hardware Excursions</td><td>Small</td><td>1,500</td><td><span class="st y">Finished</span> 1,008 seconds, 0.67 s/step, clips rendered</td></tr>
+      <tr><td><code>c2-sl-v2-small</code></td><td>The Shadowlands</td><td>Small</td><td>1,500</td><td><span class="st y">Finished</span> 1,005 seconds, 0.67 s/step, clips rendered</td></tr>
+      <tr><td><code>c2-mm-v2-small</code></td><td>Mission To Mars</td><td>Small</td><td>1,500</td><td><span class="st n">Training</span></td></tr>
+      <tr><td><code>c2-fs-v2-small</code></td><td>Forgotten Science</td><td>Small</td><td>2,000</td><td><span class="st n">Training</span></td></tr>
+      <tr><td><code>m1-hx-v2-medium</code></td><td>Hardware Excursions</td><td>Medium</td><td>1,500</td><td><span class="st n">Encoding</span> clip 48 of 94 at 9:50 PM</td></tr>
+      <tr><td><code>m1-sl-v2-medium</code></td><td>The Shadowlands</td><td>Medium</td><td>1,500</td><td><span class="st n">Launched</span></td></tr>
+      <tr><td><code>m1-mm-v2-medium</code></td><td>Mission To Mars</td><td>Medium</td><td>1,500</td><td><span class="st n">Launched</span></td></tr>
+      <tr><td><code>m1-isomer-v1-medium</code></td><td>Orbits Decaying</td><td>Medium</td><td>1,500</td><td><span class="st n">Launched</span></td></tr>
+      <tr><td><code>m1-atman-v1-medium</code></td><td>Atman</td><td>Medium</td><td>2,000</td><td><span class="st n">Launched</span></td></tr>
+      <tr><td><code>m1-fs-v2-medium</code></td><td>Forgotten Science</td><td>Medium</td><td>2,000</td><td><span class="st n">Launched</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="bd">The small runs cost $1.00 an hour and the Medium runs $1.50 an hour, on a machine with 46 GB of RAM. For Medium, the 30-second clips themselves went up, about 5 GB, and each job encodes them with SAME-L before it trains. Flash Attention comes from the pre-built wheel your README points to.</p>
+
+  <h4 class="h4">Speed and cost so far, small model</h4>
+  <div class="tw"><table>
+    <thead><tr><th>Hardware</th><th>Seconds per step</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>RTX 3060, 12 GB (mine)</td><td>About 1.2</td><td>Free, one run at a time</td></tr>
+      <tr><td>Tesla T4 (Colab free tier)</td><td>About 1.45</td><td>Free, one session at a time</td></tr>
+      <tr><td>A10G, 24 GB (rented)</td><td>0.67 over the whole run, about 0.61 while training</td><td>$1.00 an hour. A 1,500-step adapter: 17 minutes of training, 19 minutes of job time, about $0.32</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="h3">What broke, and what fixed it</h3>
+  <ul class="ul">
+    <li><b>DC offset.</b> The first audio files I fed in had errors, and the cause was DC offset in the source audio. Every window is now cleaned of DC offset and sub-20 Hz rumble before it is leveled.</li>
+    <li><b>Windows data loading.</b> The stock pre-encode script would not run on Windows until data loading was forced into the main process.</li>
+    <li><b>Gated model on Colab.</b> The model repository is license-gated, so the token is stored as a Colab secret.</li>
+    <li><b>Flash Attention on a T4.</b> It does not run there. I removed it for the small model, which does not need it.</li>
+    <li><b>Plotting backend.</b> The notebook's plotting backend broke the trainer. Setting <code>MPLBACKEND=Agg</code> fixed it.</li>
+    <li><b>Drive uploads.</b> Browser uploads to Drive stalled near 10 MB, so the data went up in 9 MB parts.</li>
+    <li><b>Kaggle.</b> A notebook I submitted earlier never left the queue. No result from that lane.</li>
+  </ul>
+
+  <h3 class="h3">What I have learned so far</h3>
   <div class="learn">
-    <div><b>One GPU was not enough</b><p>I started on the local card. Then I moved runs to Google Colab. Then I rented servers on Hugging Face so everything could train at the same time.</p><time datetime="2026-12-01T21:36">Noted Dec 1, 9:36 PM</time></div>
-    <div><b>DC offset broke the first files</b><p>The first audio files I fed in had errors, and the cause was DC offset in the source audio. The full account of how I found it and what I changed goes in the write-up.</p><time datetime="2026-12-01T21:36">Noted Dec 1, 9:36 PM</time></div>
+    <div><b>One GPU was not enough</b><p>I started on the local card. Then I moved runs to Google Colab. Then I rented GPUs on Hugging Face so everything could train at the same time.</p><time datetime="2026-12-01T21:36">Noted Dec 1, 9:36 PM</time></div>
+    <div><b>Clean the audio first</b><p>DC offset in the source broke the first files. A mastering habit turned out to be a training requirement.</p><time datetime="2026-12-01T21:36">Noted Dec 1, 9:36 PM</time></div>
     <div><b>IDM is hard material</b><p>This genre is not easy for a model to reproduce, because so much of it is sound design. That is what makes it interesting to try.</p><time datetime="2026-12-01T21:36">Noted Dec 1, 9:36 PM</time></div>
   </div>
-  <p style="color:#c3c8d6;margin-top:16px;max-width:52em">What I am testing now: I fed it several of my records. Some albums are very close to each other and some are not. They share a style, with different variants inside it. I want to hear how well the model tells them apart. I don't know yet.</p>
-  <h3 style="font-size:26px;margin-top:40px">Run log</h3>
-  <p style="color:#c3c8d6;margin-top:6px">Times are Mountain, taken from the machine's own activity log.</p>
+  <p class="bd" style="margin-top:16px">What I am testing now: I fed it several of my records. Some albums are very close to each other and some are not. They share a style, with different variants inside it. I want to hear how well the model tells them apart.</p>
+
+  <h3 class="h3">What the finished runs will let me compare</h3>
+  <ul class="ul">
+    <li><b>Small versus Medium</b> on identical clips and captions, for four records.</li>
+    <li><b>Version 1 versus version 2 captions</b> on Forgotten Science, small model.</li>
+    <li><b>The same run on three kinds of hardware:</b> speed and cost.</li>
+    <li><b>Stock model versus adapter</b> for the same prompt and seed, at each checkpoint.</li>
+    <li><b>Record size:</b> from 66 clips (The Shadowlands) up to 381 (Forgotten Science).</li>
+  </ul>
+
+  <h3 class="h3">What I can't tell you yet</h3>
+  <ul class="ul">
+    <li>How any cloud run sounds. The clips are rendered. I have not listened to them.</li>
+    <li>Anything about Medium: speed, cost or sound. The first job was still encoding at 9:50 PM.</li>
+    <li>Why the local <code>f2</code> run stopped.</li>
+    <li>The one verdict I do have is my own, on one local run: the Forgotten Science adapter sounded far better than my first trial.</li>
+  </ul>
+
+  <h3 class="h3">Run log</h3>
+  <p class="bd">Times are Mountain, December 1, 2026, taken from the machines' own logs.</p>
   <ol class="rl">
-    <li><time datetime="2026-12-01T20:22">Dec 1, 8:22 PM</time><span>Software power cap set on the GPU.</span></li>
-    <li><time datetime="2026-12-01T20:23">Dec 1, 8:23 PM</time><span>Datasets built for Hardware Excursions (27 seconds) and The Shadowlands (21 seconds).</span></li>
-    <li><time datetime="2026-12-01T20:28">Dec 1, 8:28 PM</time><span>Dataset built for Mission To Mars from the masters (24 seconds).</span></li>
-    <li><time datetime="2026-12-01T20:30">Dec 1, 8:30 PM</time><span>Atman: arrangement pass over the 24-bit masters, then the dataset build (58 seconds).</span></li>
-    <li><time datetime="2026-12-01T20:32">Dec 1, 8:32 PM</time><span>Hardware Excursions latents encoded with SAME-S (3 minutes 26 seconds). Checkpoint watcher started for the Atman run.</span></li>
-    <li><time datetime="2026-12-01T20:36">Dec 1, 8:36 PM</time><span>The Shadowlands latents encoding (about 2 minutes).</span></li>
-    <li><time datetime="2026-12-01T21:16">Dec 1, 9:16 PM</time><span>This page went live.</span></li>
-    <li><time datetime="2026-12-01T21:36">Dec 1, 9:36 PM</time><span>Training in progress across the local GPU and rented servers. First lessons added above.</span></li>
+    <li><time datetime="2026-12-01T20:22">8:22 PM</time><span>Software power cap set on the local GPU.</span></li>
+    <li><time datetime="2026-12-01T20:23">8:23 PM</time><span>Datasets built for Hardware Excursions and The Shadowlands.</span></li>
+    <li><time datetime="2026-12-01T20:28">8:28 PM</time><span>Dataset built for Mission To Mars.</span></li>
+    <li><time datetime="2026-12-01T20:30">8:30 PM</time><span>Atman: arrangement pass over the 24-bit masters, then the dataset build.</span></li>
+    <li><time datetime="2026-12-01T20:32">8:32 PM</time><span>Hardware Excursions latents encoded with SAME-S, 3 minutes 26 seconds.</span></li>
+    <li><time datetime="2026-12-01T20:47">8:47 PM</time><span>Colab run started: Forgotten Science, v1 captions, 2,000 steps.</span></li>
+    <li><time datetime="2026-12-01T21:16">9:16 PM</time><span>This page went live.</span></li>
+    <li><time datetime="2026-12-01T21:25">9:25 PM</time><span>Local run <code>f2</code> stopped near step 2,200.</span></li>
+    <li><time datetime="2026-12-01T21:30">9:30 PM</time><span>Four small-model runs launched in parallel on rented A10G GPUs.</span></li>
+    <li><time datetime="2026-12-01T21:43">9:43 PM</time><span>Six Medium-model runs launched, the last by 9:48 PM.</span></li>
+    <li><time datetime="2026-12-01T21:57">9:57 PM</time><span>Hardware Excursions and The Shadowlands small adapters finished, about 17 minutes of training each.</span></li>
   </ol>
   <p class="note">This is my first week training adapters, and I would rather show you real first runs than a polished story. I come at it as a mastering engineer: I know what these records should sound like, so I can hear exactly what the model keeps and what it loses.</p>
 </div></section>
