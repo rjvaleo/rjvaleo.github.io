@@ -79,6 +79,7 @@ td:first-child{font-weight:620}
 .wip{position:sticky;top:0;z-index:20;background:#f0b35a;color:#17130a;font-size:15px;line-height:1.35}.wip .w{display:flex;gap:8px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}.wip b{font-family:BG;font-weight:720;font-stretch:88%;font-size:16px}.wip .cd{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:15px;background:#17130a;color:#f0b35a;border-radius:7px;padding:4px 10px;white-space:nowrap}
 .plan{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.plan li{counter-increment:p;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 15px;font-size:15.5px;color:#c3c8d6;line-height:1.4}.plan li:before{content:counter(p);display:block;font-family:BG;font-weight:700;font-size:20px;color:var(--wt);margin-bottom:4px}.plan b{display:block;color:#fff;font-family:BG;font-size:18px;font-stretch:90%;margin-bottom:2px}@media(max-width:900px){.plan{grid-template-columns:1fr 1fr}}
 .learn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.learn div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px 17px}.learn b{display:block;font-family:BG;font-size:19px;font-stretch:90%;color:#fff;margin-bottom:5px}.learn p{font-size:15.5px;color:#c3c8d6;line-height:1.45}.learn time{display:block;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--acc);margin-top:9px}@media(max-width:900px){.learn{grid-template-columns:1fr}}
+.note{background:var(--surf);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:12px;padding:16px 19px;margin-top:14px;max-width:54em}.note .h4{margin-top:0}.note time{display:block;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--acc);margin-top:12px}
 .h3{font-size:28px;margin:46px 0 10px}.h4{font-family:BG;font-weight:680;font-stretch:90%;font-size:20px;margin:26px 0 4px;color:#fff}.bd{color:#c9cedb;max-width:54em;margin-top:8px}.bd code,.tw code,.ul code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:#1b2030;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#c9d0ff}.tw{overflow-x:auto;margin-top:12px}.tw table{margin-top:0;min-width:640px}.ul{margin:10px 0 0 0;list-style:none;max-width:54em}.ul li{position:relative;padding:5px 0 5px 18px;color:#c9cedb}.ul li:before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--acc)}.cap{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.55;background:#0e1118;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:#c9d0ff;margin-top:12px;max-width:54em;overflow-wrap:anywhere}.st.d{background:rgba(143,157,255,.16);color:var(--acc)}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;align-items:start}.shots img{border-radius:12px;border:1px solid var(--line);height:auto}.shots figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}@media(max-width:900px){.shots{grid-template-columns:1fr}}
 .note{margin-top:22px;background:var(--surf);border:1px solid var(--line);border-left:3px solid var(--wt);border-radius:10px;padding:16px 18px;color:#d5d9e4;max-width:52em}
@@ -108,7 +109,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 </head>
 <body>
 <!-- To move the finish time, change data-due (ISO time with the -07:00 offset) and data-asof. -->
-<div class="wip" id="wip" data-due="2026-12-02T18:00:00-07:00" data-due-label="Wednesday, December 2, 6:00 PM Mountain" data-asof="December 2, 2026, 12:38 PM Mountain"><div class="w"><span><b>Work in progress.</b> As of <span id="asof"></span>, this is the alpha plan. Small and Medium adapters have finished and their clips are rendered. The listening write-up is next. Target for the finished write-up: <span id="duel"></span>.</span><span class="cd" id="cd" aria-live="off"></span></div></div>
+<div class="wip" id="wip" data-due="2026-12-02T18:00:00-07:00" data-due-label="Wednesday, December 2, 6:00 PM Mountain" data-asof="December 2, 2026, 2:18 PM Mountain"><div class="w"><span><b>Work in progress.</b> As of <span id="asof"></span>, this is the alpha plan. Small and Medium adapters have finished and their clips are rendered. The listening write-up is next. Target for the finished write-up: <span id="duel"></span>.</span><span class="cd" id="cd" aria-live="off"></span></div></div>
 <div class="w">
   <div class="top">
     <b><i></i>Richard J. Valeo</b>
@@ -297,6 +298,22 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
     <div><b>Clean the audio first</b><p>DC offset in the source broke the first files. A mastering habit turned out to be a training requirement.</p><time datetime="2026-12-01T21:36">Noted Dec 1, 9:36 PM</time></div>
     <div><b>IDM is hard material</b><p>This genre is not easy for a model to reproduce, because so much of it is sound design. That is what makes it interesting to try.</p><time datetime="2026-12-01T21:36">Noted Dec 1, 9:36 PM</time></div>
   </div>
+  <div class="note" id="listening-2026-12-02" data-section="listening-note-2026-12-02">
+    <p class="h4">Listening notes: what the overnight runs taught me</p>
+    <p class="bd">Every overnight run finished. Having listened to the clips, I can say the training did not succeed for some of the music, and the cause is the material itself.</p>
+    <ul class="ul">
+      <li><b>A wide-ranging moniker blurs together.</b> Transelectronic Theory covers a huge variety of styles. When a moniker's library spans that much, the model tries to blend all of it at once, and the output stops sounding like that artist.</li>
+      <li><b>Similar captions produce similar sound.</b> Even when I trained on individual songs, the descriptions were not different enough from song to song for the model to file them separately. Everything came out as mush.</li>
+    </ul>
+    <p class="bd">What I am doing now, still in progress:</p>
+    <ul class="ul">
+      <li>Training on a single Transelectronic Theory song, to see what one focused target can do.</li>
+      <li>Writing more distinct descriptions and tags for each song, so each one trains as its own thing.</li>
+      <li>Retraining a few runs and re-rendering clips on the PC.</li>
+    </ul>
+    <p class="bd">I am aiming to have the results on this page by 6:00 PM Mountain tonight.</p>
+    <time datetime="2026-12-02T14:18-07:00">Noted Dec 2, 2:18 PM Mountain. Ongoing.</time>
+  </div>
   <p class="bd" style="margin-top:16px">What I am testing now: I fed it several of my records. Some albums are very close to each other and some are not. They share a style, with different variants inside it. I want to hear how well the model tells them apart.</p>
 
   <h3 class="h3">What the finished runs will let me compare</h3>
@@ -346,6 +363,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
     <li><time datetime="2026-12-02T03:41">3:41 AM, Dec 2</time><span>Dashboard count: 36 runs, 150 adapter files (up from 56), 574 demo clips. The adapter files from the cloud runs have been copied down, and one full-length Medium run shows 1,500 of 1,500 steps.</span></li>
     <li><time datetime="2026-12-02T03:58">3:58 AM, Dec 2</time><span>Dashboard count: 36 runs, 150 adapter files, 583 demo clips. The 1,500-step full-length Medium run is now marked finished in the cloud.</span></li>
     <li><time datetime="2026-12-02T12:38">12:38 PM, Dec 2</time><span>Dashboard count: 36 runs, 9,584 training clips in 82 sets. One new clip set of 21 clips has been cut since the last count.</span></li>
+    <li><time datetime="2026-12-02T14:18">2:18 PM, Dec 2</time><span>Listening notes posted. Retraining with more distinct song descriptions and tags, plus a single-song Transelectronic Theory run.</span></li>
   </ol>
   <p class="note">This is my first week training adapters, and I would rather show you real first runs than a polished story. I come at it as a mastering engineer: I know what these records should sound like, so I can hear exactly what the model keeps and what it loses.</p>
 </div></section>
