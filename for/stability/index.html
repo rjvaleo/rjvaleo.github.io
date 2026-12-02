@@ -108,7 +108,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 </head>
 <body>
 <!-- To move the finish time, change data-due (ISO time with the -07:00 offset) and data-asof. -->
-<div class="wip" id="wip" data-due="2026-12-02T18:00:00-07:00" data-due-label="Wednesday, December 2, 6:00 PM Mountain" data-asof="December 2, 2026, 12:03 AM Mountain"><div class="w"><span><b>Work in progress.</b> As of <span id="asof"></span>, this is the alpha plan. Small and Medium adapters have finished and their clips are rendered. The listening write-up is next. Target for the finished write-up: <span id="duel"></span>.</span><span class="cd" id="cd" aria-live="off"></span></div></div>
+<div class="wip" id="wip" data-due="2026-12-02T18:00:00-07:00" data-due-label="Wednesday, December 2, 6:00 PM Mountain" data-asof="December 2, 2026, 12:07 AM Mountain"><div class="w"><span><b>Work in progress.</b> As of <span id="asof"></span>, this is the alpha plan. Small and Medium adapters have finished and their clips are rendered. The listening write-up is next. Target for the finished write-up: <span id="duel"></span>.</span><span class="cd" id="cd" aria-live="off"></span></div></div>
 <div class="w">
   <div class="top">
     <b><i></i>Richard J. Valeo</b>
@@ -168,6 +168,14 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
       <figcaption>The training PC, captured December 1, 2026 at 9:17 PM Mountain. One hour of the RTX 3060: load near the top, memory up to 11 of 12 GB, power held under the cap, temperature peaking at 72 °C. The monitor is part of the PC Controller I built.</figcaption>
     </figure>
   </div>
+
+  <h3 class="h3">What I am changing now</h3>
+  <p class="bd">Noted December 2, 12:07 AM Mountain. Nothing here is settled. The adapters are still being explored, and so is everything else.</p>
+  <ul class="ul">
+    <li><b>Whole songs.</b> The runs so far learned from 30-second clips. The next runs train on the full-length tracks.</li>
+    <li><b>Small and Medium, both.</b> I am keeping adapters going on both model sizes.</li>
+    <li><b>The other adapter.</b> I want to try the optimized adapter option and see whether it makes sense to use here.</li>
+  </ul>
 
   <h3 class="h3">The dashboard I watch it on</h3>
   <p class="bd">I built a page on the training PC that reads the folders on disk every few seconds, so I can see the whole pipeline and play every clip that comes out. As of December 2, 12:03 AM Mountain it counts:</p>
@@ -322,6 +330,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
     <li><time datetime="2026-12-01T21:30">9:30 PM</time><span>Four small-model runs launched in parallel on rented A10G GPUs.</span></li>
     <li><time datetime="2026-12-01T21:43">9:43 PM</time><span>Six Medium-model runs launched, the last by 9:48 PM.</span></li>
     <li><time datetime="2026-12-01T21:57">9:57 PM</time><span>Hardware Excursions and The Shadowlands small adapters finished, about 17 minutes of training each.</span></li>
+    <li><time datetime="2026-12-02T00:07">12:07 AM, Dec 2</time><span>Direction change: next runs train on whole songs, and I will test the optimized adapter option.</span></li>
     <li><time datetime="2026-12-02T00:03">12:03 AM, Dec 2</time><span>Medium-model demo clips are in for Mission To Mars and The Shadowlands. Dashboard count: 25 runs, 56 adapter files, 306 demo clips.</span></li>
   </ol>
   <p class="note">This is my first week training adapters, and I would rather show you real first runs than a polished story. I come at it as a mastering engineer: I know what these records should sound like, so I can hear exactly what the model keeps and what it loses.</p>
