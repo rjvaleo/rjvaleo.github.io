@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <script>if(/thedigitalpolymath[.]com$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","G-C206274WSE",{content_group:(function(){var h=location.hostname.replace(/^www[.]/,""),a=location.pathname.split("/")[1]||"",A={"":"Home",articles:"Articles",sidewinder:"SideWinder","M-Reborn":"M Reborn","idMLab-Pro":"idMLab Pro","Recycle-Reborn":"Recycle Reborn","scale-sequencer":"Scale Sequencer",Starfield:"Starfields","enterprise-viewscreen":"Viewscreen",cat_runner:"Lode Purrer","ship-screens":"Ship Data Screens",rack:"prism-fx rack","multigrainlive-tour":"MultiGrainLive","for":"Company pages","bob-site":"Bob Reese site","Crocs-PM":"Crocs microsite","drive-centric":"Drive Centric microsite","one-stream":"OneStream microsite","ai-delivery":"AI delivery microsite","rj-polymath-site":"Old polymath site"},P={"index.html":"Home","work.html":"Work","map.html":"Work","experiments.html":"Experiments","about.html":"About","career.html":"CV","contact.html":"Contact","how-i-work.html":"How I work"};O=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};if(h!=="thedigitalpolymath.com")return "Pitch: "+h.split(".")[0];if(O(A,a))return A[a];if(/^case-/.test(a))return "Case studies";return O(P,a)?P[a]:"Other pages"})()});var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-C206274WSE";document.head.appendChild(s)}</script>
 <title>For Stability AI: a musician who builds | Richard J. Valeo</title>
-<meta name="description" content="Stable Audio 3 learning my own records, the tools I built around it, and thirty years of releases. By Richard J. Valeo.">
+<meta name="description" content="Can a general music model learn to sound like one artist? Fine-tuning Stable Audio 3 on my own records: the question, the verdict and what I learned. By Richard J. Valeo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230a0a0c%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%238f9dff%27/%3E%3C/svg%3E">
 <link rel="preload" href="../../assets/fonts/bg.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -106,6 +106,21 @@ td:first-child{font-weight:620}
 .bl-more{display:inline-block;margin-top:40px;padding:14px 22px;border:1px solid var(--acc);border-radius:999px;color:var(--acc);font-weight:600;text-decoration:none}
 .bl-more:hover{background:rgba(143,157,255,.1)}
 @media(max-width:820px){.bl-steps li{grid-template-columns:40px 1fr;gap:10px 16px}.bl-steps li .bl-r{grid-column:2}}
+.bl-three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.bl-three div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.bl-three b{display:block;font-family:BG;font-weight:700;font-stretch:90%;font-size:20px;color:#fff;margin-bottom:6px}
+.bl-three p{font-size:16px;color:#c3c8d6;line-height:1.5}
+.bl-wip{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:34px;padding:14px 18px;border:1px dashed #3a4156;border-radius:12px;text-decoration:none;max-width:44em}
+.bl-wip span{color:#e6e8ee;font-weight:600}.bl-wip i{font-style:normal;color:var(--acc);font-size:15px}
+.bl-wip:hover{border-color:var(--acc)}
+#journey,#learned,#method{padding-top:72px}
+.fx{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
+.fx div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.fx h3{font-size:21px;margin-bottom:6px;color:#fff}.fx p{font-size:16px;color:#c3c8d6;line-height:1.55}
+.dshots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;align-items:start}
+.dshots img{border-radius:8px;border:1px solid var(--line)}.dshots figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+#method .h4{margin-top:40px}
+@media(max-width:820px){.bl-three,.fx,.dshots{grid-template-columns:1fr}}
 .h3{font-size:28px;margin:46px 0 10px}.h4{font-family:BG;font-weight:680;font-stretch:90%;font-size:20px;margin:26px 0 4px;color:#fff}.bd{color:#c9cedb;max-width:54em;margin-top:8px}.bd code,.tw code,.ul code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:#1b2030;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#c9d0ff}.tw{overflow-x:auto;margin-top:12px}.tw table{margin-top:0;min-width:640px}.ul{margin:10px 0 0 0;list-style:none;max-width:54em}.ul li{position:relative;padding:5px 0 5px 18px;color:#c9cedb}.ul li:before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--acc)}.cap{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.55;background:#0e1118;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:#c9d0ff;margin-top:12px;max-width:54em;overflow-wrap:anywhere}.st.d{background:rgba(143,157,255,.16);color:var(--acc)}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;align-items:start}.shots img{border-radius:12px;border:1px solid var(--line);height:auto}.shots figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}@media(max-width:900px){.shots{grid-template-columns:1fr}}
 .note{margin-top:22px;background:var(--surf);border:1px solid var(--line);border-left:3px solid var(--wt);border-radius:10px;padding:16px 18px;color:#d5d9e4;max-width:52em}
@@ -134,19 +149,18 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 </style>
 </head>
 <body>
-<div class="wip" id="wip" data-section="status-bar"><div class="w"><span><span style="display:inline-flex;align-items:center;gap:12px"><svg width="42" height="42" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="12" fill="#06180d"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#3fbf73" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Success. Completed.</b> December 2, 2026, 4:45 PM Mountain. The training made music that sounds like mine, and the closing verdict and what I learned are below.</span></span></span><a href="#bluf" data-ga="bar-closing" style="color:inherit;font-weight:700">Read the closing verdict</a></div></div>
 <div class="w">
   <div class="top">
     <b><i></i>Richard J. Valeo</b>
-    <nav><a href="#listen" data-ga="nav-listen">Listen</a><a href="#training" data-ga="nav-training">The training</a><a href="#tools" data-ga="nav-tools">Tools</a><a href="#catalog" data-ga="nav-catalog">Catalog</a><a href="mailto:rjvaleo@gmail.com?subject=Creative%20Technologist%2C%20Audio" data-ga="nav-email">rjvaleo@gmail.com</a></nav>
+    <nav><a href="#bluf" data-ga="nav-verdict">Verdict</a><a href="#journey" data-ga="nav-journey">How it went</a><a href="#listen" data-ga="nav-listen">Listen</a><a href="#method" data-ga="nav-method">Method</a><a href="#tools" data-ga="nav-tools">Tools</a><a href="#catalog" data-ga="nav-catalog">Catalog</a><a href="mailto:rjvaleo@gmail.com?subject=Creative%20Technologist%2C%20Audio" data-ga="nav-email">rjvaleo@gmail.com</a></nav>
   </div>
 
   <header class="hero" data-section="hero">
     <div>
       <p class="q">For the Creative team at Stability AI. Your posting opens with &ldquo;a musician who builds.&rdquo;</p>
       <h1>A musician <span>who builds.</span></h1>
-      <p class="l">Hi, I'm Richard. I have been releasing electronic music since 1992, and I build the audio tools I wish I had. This week I taught Stable Audio 3 what my own records sound like. This page shows exactly how it went, with times, and what I learned.</p>
-      <div class="btns"><a class="btn p" href="#training" data-ga="hero-training">See the training</a><a class="btn" href="#listen" data-ga="hero-listen">Hear the records</a></div>
+      <p class="l">Hi, I'm Richard. I have been releasing electronic music since 1992, and I build the audio tools I wish I had. This week I taught Stable Audio 3 what my own records sound like. Here is the question I asked, what happened, and what I learned.</p>
+      <div class="btns"><a class="btn p" href="#bluf" data-ga="hero-verdict">Read the verdict</a><a class="btn" href="#listen" data-ga="hero-listen">Hear the records</a></div>
     </div>
     <figure class="wall">
       <img src="img/september.jpg" alt="September, 2003"><img src="img/atman.jpg" alt="Atman, 2010"><img src="img/shadow.jpg" alt="Shadowlands EP, 2006"><img src="img/mars.jpg" alt="Mission To Mars, 2007">
@@ -159,42 +173,25 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 </div>
 
 <section id="bluf" data-section="bluf"><div class="w">
-  <p class="bl-kick">The experiment, in one minute</p>
+  <p class="bl-kick">The question</p>
   <h2 class="bl-q">Can a general music model learn to sound like one specific artist?</h2>
-  <p class="bl-set">I fine-tuned Stable Audio 3 on my own released music: three artist names and eleven albums, made between 1992 and 2010. It took one night, 38 training runs, a home PC and about $80 of rented cloud GPUs.</p>
+  <p class="bl-set">I fine-tuned Stable Audio 3 on my own released music: three artist names and eleven albums. It took one night of training, 38 runs, my home PC and about $80 of rented cloud GPUs.</p>
   <div class="bl-v">
     <p class="bl-vl">The verdict</p>
     <p class="bl-vt">Partly. It learned my sound. It did not learn how my songs move.</p>
     <p class="bl-vq">"The training made stuff that sounds like my music. It's got the tonality, it's got the pitch. The stuff that I do is very minimal and complex and simple changes over time. And it's just not what these models are designed to do… So I don't think that this is a fail."</p>
   </div>
-
-  <h3 class="bl-h">How I got there</h3>
-  <ol class="bl-steps">
-    <li><div class="bl-t"><b>Tried</b><p>Stems and single sounds from my album September, on the small model, on my home PC.</p></div><div class="bl-r"><b>Heard</b><p class="q">"Absolutely horrible."</p><p>Some source files carried DC offset and sub-20 Hz rumble, and the model learned it. Too many kinds of sound in one set.</p><p class="l">Lesson: train on finished songs, and clean the audio first.</p></div></li>
-    <li><div class="bl-t"><b>Tried</b><p>One album of finished songs, Forgotten Science, with one caption for every clip.</p></div><div class="bl-r"><b>Heard</b><p class="q">"It sounds kind of like all of those different songs at once… a million times better."</p><p class="l">Lesson: finished songs work. The model needs a way to tell them apart.</p></div></li>
-    <li><div class="bl-t"><b>Tried</b><p>The same albums on the larger Medium model, trained on rented cloud GPUs.</p></div><div class="bl-r"><b>Heard</b><p class="q">"These medium ones are kind of scary how good they are."</p><p class="l">Lesson: Medium is worth it. The small model is not.</p></div></li>
-    <li><div class="bl-t"><b>Tried</b><p>Full-length songs generated from a model trained on 30-second clips.</p></div><div class="bl-r"><b>Heard</b><p class="q">"It just sounds loopy. There's no real changes."</p><p class="l">Lesson: to learn how a song is built, it has to hear whole songs.</p></div></li>
-    <li><div class="bl-t"><b>Tried</b><p>Twelve full-length runs overnight, one per artist name, on whole songs with section-by-section labels.</p></div><div class="bl-r"><b>Heard</b><p class="q">"Everything trained, but nothing really sounds good."</p><p>Each artist name spans too many styles, so the model blended them. And 20 of 21 song captions on one album were identical apart from the song number.</p><p class="l">Lesson: the data has to be specific, and every song needs words that set it apart.</p></div></li>
-    <li><div class="bl-t"><b>Tried</b><p>One album only, full songs, and a check of where the smearing comes from.</p></div><div class="bl-r"><b>Heard</b><p class="q">"Smeared and slurry… all transients."</p><p>The audio encoder keeps the highs and transients, by measurement, so the smearing comes from generation. And every clip was rendered at 6:20 when my songs run 2 to 4 minutes.</p><p class="l">Lesson: render at the songs' real length.</p></div></li>
-  </ol>
-
-  <div class="bl-next">
-    <h3 class="bl-h">What I would do with another week and a half</h3>
-    <ul>
-      <li>Tag every song on its own, with distinct words for its bass, drums, instruments and effects.</li>
-      <li>Cut each song into its real parts (intro, groove, break, outro) and train on those.</li>
-      <li>Start with shorter songs. Mine get in and get out.</li>
-      <li>Train on stems as well as the full mix, so the model learns what makes up a song.</li>
-    </ul>
-    <p class="bl-open">Still running at the close, not yet heard: one song with one tag, "Downtime in the Hangar". If the model can reproduce it, the problem is the data, not the model.</p>
+  <div class="bl-three">
+    <div><b>What worked</b><p>Finished masters on the Medium model. Those clips sounded like my records.</p></div>
+    <div><b>What didn't</b><p>Whole songs. They came out loopy and smeared, without the slow changes my tracks are built on.</p></div>
+    <div><b>Why</b><p>The data. My captions were nearly identical from song to song, so the model could not tell my songs apart.</p></div>
   </div>
-
-  <a class="bl-more" href="#training" data-ga="bluf-details">See the full details: every run, time and number ↓</a>
+  <a class="bl-wip" href="in-progress/" data-ga="bluf-in-progress"><span>See what it looked like while it was in progress</span><i>The working notes, December 1 to 2 →</i></a>
 </div></section>
 
 <section id="listen" data-section="listen"><div class="w">
   <h2>Start with the source</h2>
-  <p class="sub">These are three of the six records the model is learning from. I wrote, recorded and mastered all of them. Press play on any one.</p>
+  <p class="sub">Three of the eleven albums the model learned from. I wrote, recorded and mastered all of them. Press play on any one.</p>
   <div class="listen">
     <div class="rec"><iframe title="Atman on Bandcamp" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=1780218974/size=large/bgcol=12151d/linkcol=8f9dff/tracklist=false/artwork=small/transparent=true/"></iframe><div><h3>Atman</h3><p>RJ Valeo, Io Records, 2010. IDM, techno and ambient, recorded in Brooklyn and Atlanta.</p><p style="margin-top:8px"><span class="tag">atmanlp</span></p></div></div>
     <div class="rec"><iframe title="The Shadowlands on Bandcamp" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=650924771/size=large/bgcol=12151d/linkcol=8f9dff/tracklist=false/artwork=small/transparent=true/"></iframe><div><h3>The Shadowlands</h3><p>Isomer Transition, 2020. Dub techno, recordings from 2003 to 2017.</p><p style="margin-top:8px"><span class="tag">isosl</span></p></div></div>
@@ -202,262 +199,111 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
   </div>
 </div></section>
 
-<section id="training" data-section="training"><div class="w">
-  <h2>Teaching Stable Audio 3 my records</h2>
-  <p class="sub">I had run your open models for months, but I had never trained a LoRA. Your posting was the push. I am training one adapter per record, on my own finished masters, so each adapter learns the sound of one record. This is the working write-up. It has everything in it, including what I don't know yet.</p>
-  <p class="live"><i></i><span><b>Where it stands.</b> December 2, 2026, 4:45 PM Mountain: the experiment is closed. Every overnight run finished, I listened to every clip, and the training made music that sounds like mine but not yet like a finished track. The final dashboard count is 38 runs, 9,605 training clips in 83 sets, 150 adapter files and 635 demo clips. My closing verdict and what I learned are in <a href="#closing-2026-12-02" data-ga="status-closing">the closing note</a>.</span></p>
-
-  <div class="cs">
-    <div>
-      <div class="facts">
-        <div><b>6 records</b><span>one dataset and one adapter each, 996 training clips in all</span></div>
-        <div><b>3 lanes</b><span>my own PC, a free Colab GPU and rented Hugging Face GPUs, at the same time</span></div>
-        <div><b>0.67 s</b><span>per step on a rented A10G, about twice my local card</span></div>
-        <div><b>$0.32</b><span>for a 1,500-step small-model adapter, 19 minutes of job time</span></div>
-      </div>
-      <h3 class="h4" style="margin-top:6px">The plan</h3>
-      <ol class="plan" style="grid-template-columns:1fr 1fr">
-        <li><b>Train</b>A first LoRA per record, to hear what the model picks up on its own.</li>
-        <li><b>Refine</b>Fix what the first pass gets wrong: the clips, the captions, the settings.</li>
-        <li><b>Label the parts</b>Mark each clip as intro, breakdown, full groove or outro.</li>
-        <li><b>Train again</b>See how much control over structure those labels give me. I don't know yet. That is the experiment.</li>
-      </ol>
-    </div>
-    <figure>
-      <img src="img/gpu-log-2026-12-01-2117.jpg" alt="One hour of GPU load, GPU memory, power and temperature on the training PC" style="height:auto">
-      <figcaption>The training PC, captured December 1, 2026 at 9:17 PM Mountain. One hour of the RTX 3060: load near the top, memory up to 11 of 12 GB, power held under the cap, temperature peaking at 72 °C. The monitor is part of the PC Controller I built.</figcaption>
-    </figure>
-  </div>
-
-  <h3 class="h3">What I am changing now</h3>
-  <p class="bd">Noted December 2, 12:07 AM Mountain. Nothing here is settled. The adapters are still being explored, and so is everything else.</p>
-  <ul class="ul">
-    <li><b>Whole songs.</b> The runs so far learned from 30-second clips. The next runs train on the full-length tracks.</li>
-    <li><b>Small and Medium, both.</b> I am keeping adapters going on both model sizes.</li>
-    <li><b>The other adapter.</b> I want to try the optimized adapter option and see whether it makes sense to use here.</li>
-  </ul>
-
-  <h3 class="h3">The dashboard I watch it on</h3>
-  <p class="bd">I built a page on the training PC that reads the folders on disk every few seconds, so I can see the whole pipeline and play every clip that comes out. As of December 2, 4:18 PM Mountain it counts:</p>
-  <ul class="ul">
-    <li>233 source files in the library, 214.6 minutes of audio.</li>
-    <li>45 mixes chosen for training, 84.7 minutes.</li>
-    <li>9,605 training clips in 83 sets.</li>
-    <li>38 training runs so far.</li>
-    <li>150 adapter files and 635 demo clips.</li>
-  </ul>
-  <div class="shots">
-    <figure><img src="img/dash-overview-2026-12-02-0002.jpg" alt="The training dashboard overview: pipeline counts, graphics card state and the latest run" loading="lazy"><figcaption>Overview, captured December 2, 2026 at 12:02 AM Mountain. The local card is idle because the runs are in the cloud.</figcaption></figure>
-    <figure><img src="img/dash-clips-2026-12-02-0003.jpg" alt="The demo clips page: for each prompt, the stock model and the adapter at several strengths, in fast and slow renders" loading="lazy"><figcaption>Demo clips from the Medium-model run on Mission To Mars, captured at 12:03 AM. Each prompt is rendered with no adapter, then with the adapter at 100%, 85% and 70%, in an 8-step and a 50-step render.</figcaption></figure>
-  </div>
-
-  <h3 class="h3">The model and the method</h3>
-  <p class="bd">Stable Audio 3, from your public repository, pinned to commit <code>4007b6f</code> on Python 3.10. I am using two sizes so I can compare them on the same material.</p>
-  <div class="tw"><table>
-    <thead><tr><th></th><th>Small (<code>small-music</code>)</th><th>Medium (<code>medium</code>)</th></tr></thead>
-    <tbody>
-      <tr><td>Longest output</td><td>2 minutes</td><td>6 minutes 20 seconds</td></tr>
-      <tr><td>Audio encoder</td><td>SAME-S</td><td>SAME-L</td></tr>
-      <tr><td>Needs Flash Attention</td><td>No</td><td>Yes</td></tr>
-      <tr><td>Training memory, your figure</td><td>About 2.5 GB</td><td>About 6.5 GB</td></tr>
-    </tbody>
-  </table></div>
-  <ul class="ul">
-    <li><b>Training base.</b> Adapters train on the <code>-base</code> checkpoints (<code>small-music-base</code>, <code>medium-base</code>). I listen on the post-trained checkpoints at 8 steps, guidance scale 1, seed 11, 30 seconds.</li>
-    <li><b>Adapter.</b> Your <code>scripts/train_lora.py</code> with its defaults: rank 16, adapter type <code>dora-rows</code>, learning rate 1e-4, batch size 1. I add <code>--duration 30</code> and <code>--exclude seconds_total</code>. A checkpoint every 500 steps. Base weights stay frozen.</li>
-    <li><b>Pre-encoding.</b> Every clip goes through the audio encoder once and is stored as latents, so training never touches audio. The latents depend only on the audio, so I could replace the captions later without encoding again. I checked that the audio was identical by MD5. Small and Medium need separate encodings because the encoders differ.</li>
-  </ul>
-
-  <h3 class="h3">The data</h3>
-  <p class="bd">The source is my own finished masters. Each track is cut into 30-second windows that overlap by half. Each window is cleaned of DC offset and of rumble below 20 Hz, then brought to an even average level of -18 dBFS without clipping. The last 10% of each track's windows are held out, and any training window that overlaps them is dropped.</p>
-  <div class="tw"><table>
-    <thead><tr><th>Record</th><th>Tracks</th><th>Training clips</th><th>Held out</th><th>Tag</th></tr></thead>
-    <tbody>
-      <tr><td>Forgotten Science</td><td></td><td>381</td><td></td><td><span class="tag">forgsci</span></td></tr>
-      <tr><td>Atman</td><td>10 (66 minutes)</td><td>214</td><td>24</td><td><span class="tag">atmanlp</span></td></tr>
-      <tr><td>Orbits Decaying</td><td>9 (51 minutes)</td><td>160</td><td>20</td><td><span class="tag">isotrans</span></td></tr>
-      <tr><td>Hardware Excursions</td><td>2</td><td>94</td><td>11</td><td><span class="tag">isohx</span></td></tr>
-      <tr><td>Mission To Mars</td><td>4</td><td>81</td><td>8</td><td><span class="tag">isomm</span></td></tr>
-      <tr><td>The Shadowlands</td><td>4</td><td>66</td><td>8</td><td><span class="tag">isosl</span></td></tr>
-    </tbody>
-  </table></div>
-  <h4 class="h4">Captions, version 2</h4>
-  <p class="bd">Each caption has five parts:</p>
-  <ul class="ul">
-    <li>An invented tag for the record.</li>
-    <li>An invented tag for the track, such as <code>isohx_t01</code>.</li>
-    <li>Fields the stock model already understands: track type, vocal type, genre, instruments.</li>
-    <li>The song title.</li>
-    <li>Words for what is happening in that part of the arrangement, such as "full groove" or "beatless intro". A script measures this from the audio.</li>
-  </ul>
-  <p class="bd">The first clip of each track gets the full caption. The rest get shuffled variants with parts dropped, so the adapter does not memorize one string.</p>
-  <p class="cap">isotrans, isotrans_t01, TrackType: Music, VocalType: Instrumental, Genre: Techno, Genre: Minimal Techno, Instruments: drum machine, synthesizer, sampler, Close to me, full groove, opening of the track</p>
-  <p class="bd">Version 1 had only the record tag and the generic fields. The change from version 1 to version 2 is the main variable I am testing on the small model.</p>
-
-  <h3 class="h3">Three lanes at once</h3>
-  <h4 class="h4">My PC: RTX 3060, 12 GB, Windows</h4>
-  <p class="bd">About 1.2 seconds per step on the small model. Windows needed a wrapper that forces data loading into the main process, and <code>--num_workers 0</code>.</p>
-  <div class="tw"><table>
-    <thead><tr><th>Run</th><th>Data</th><th>Steps</th><th>State at 9:57 PM</th></tr></thead>
-    <tbody>
-      <tr><td><code>f1-fs-v1-small</code></td><td>Forgotten Science, v1 captions</td><td>2,000</td><td><span class="st y">Finished</span></td></tr>
-      <tr><td><code>f2-fs-v2-small</code></td><td>Forgotten Science, v2 captions</td><td>3,000 planned</td><td><span class="st n">Stopped</span> Checkpoints to 2,000. The log stopped at 9:25 PM near step 2,200. I don't know why yet.</td></tr>
-      <tr><td><code>a1-atman-v1-small</code></td><td>Atman</td><td>2,500 planned</td><td><span class="st d">Queued</span></td></tr>
-      <tr><td><code>i1-isomer-v1-small</code></td><td>Orbits Decaying</td><td>2,000 planned</td><td><span class="st d">Queued</span></td></tr>
-    </tbody>
-  </table></div>
-  <p class="bd">The <code>f2</code> run has stock-versus-adapter clips at steps 500, 1,000, 1,500 and 2,000 for four prompts. Before these, the project started on September, my 2003 album on Type. I made trial runs of up to 4,000 steps on it to learn the tooling.</p>
-
-  <h4 class="h4">Colab: free tier, Tesla T4</h4>
-  <p class="bd">About 1.45 seconds per step, slower than my own card. Run <code>c1-fs-v1-small</code> (Forgotten Science, v1 captions, 2,000 steps) started about 8:47 PM. A queue behind it repeats the four v2 runs as a free backup.</p>
-
-  <h4 class="h4">Hugging Face Jobs: rented A10G, 24 GB</h4>
-  <p class="bd">I chose this over renting a machine elsewhere because my account, the model license and the token were already in place. $20 of prepaid credit. Each job starts in a plain Python 3.10 container, installs the trainer at the pinned commit, trains, renders stock-versus-adapter clips for two of the dataset's own captions, and saves checkpoints every five minutes.</p>
-  <div class="tw"><table>
-    <thead><tr><th>Run</th><th>Record</th><th>Model</th><th>Steps</th><th>State at 9:57 PM</th></tr></thead>
-    <tbody>
-      <tr><td><code>c2-hx-v2-small</code></td><td>Hardware Excursions</td><td>Small</td><td>1,500</td><td><span class="st y">Finished</span> 1,008 seconds, 0.67 s/step, clips rendered</td></tr>
-      <tr><td><code>c2-sl-v2-small</code></td><td>The Shadowlands</td><td>Small</td><td>1,500</td><td><span class="st y">Finished</span> 1,005 seconds, 0.67 s/step, clips rendered</td></tr>
-      <tr><td><code>c2-mm-v2-small</code></td><td>Mission To Mars</td><td>Small</td><td>1,500</td><td><span class="st n">Training</span></td></tr>
-      <tr><td><code>c2-fs-v2-small</code></td><td>Forgotten Science</td><td>Small</td><td>2,000</td><td><span class="st n">Training</span></td></tr>
-      <tr><td><code>m1-hx-v2-medium</code></td><td>Hardware Excursions</td><td>Medium</td><td>1,500</td><td><span class="st n">Encoding</span> clip 48 of 94 at 9:50 PM</td></tr>
-      <tr><td><code>m1-sl-v2-medium</code></td><td>The Shadowlands</td><td>Medium</td><td>1,500</td><td><span class="st n">Launched</span></td></tr>
-      <tr><td><code>m1-mm-v2-medium</code></td><td>Mission To Mars</td><td>Medium</td><td>1,500</td><td><span class="st n">Launched</span></td></tr>
-      <tr><td><code>m1-isomer-v1-medium</code></td><td>Orbits Decaying</td><td>Medium</td><td>1,500</td><td><span class="st n">Launched</span></td></tr>
-      <tr><td><code>m1-atman-v1-medium</code></td><td>Atman</td><td>Medium</td><td>2,000</td><td><span class="st n">Launched</span></td></tr>
-      <tr><td><code>m1-fs-v2-medium</code></td><td>Forgotten Science</td><td>Medium</td><td>2,000</td><td><span class="st n">Launched</span></td></tr>
-    </tbody>
-  </table></div>
-  <p class="bd">The small runs cost $1.00 an hour and the Medium runs $1.50 an hour, on a machine with 46 GB of RAM. For Medium, the 30-second clips themselves went up, about 5 GB, and each job encodes them with SAME-L before it trains. Flash Attention comes from the pre-built wheel your README points to.</p>
-
-  <h4 class="h4">Speed and cost so far, small model</h4>
-  <div class="tw"><table>
-    <thead><tr><th>Hardware</th><th>Seconds per step</th><th>Note</th></tr></thead>
-    <tbody>
-      <tr><td>RTX 3060, 12 GB (mine)</td><td>About 1.2</td><td>Free, one run at a time</td></tr>
-      <tr><td>Tesla T4 (Colab free tier)</td><td>About 1.45</td><td>Free, one session at a time</td></tr>
-      <tr><td>A10G, 24 GB (rented)</td><td>0.67 over the whole run, about 0.61 while training</td><td>$1.00 an hour. A 1,500-step adapter: 17 minutes of training, 19 minutes of job time, about $0.32</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3 class="h3">What broke, and what fixed it</h3>
-  <ul class="ul">
-    <li><b>DC offset.</b> The first audio files I fed in had errors, and the cause was DC offset in the source audio. Every window is now cleaned of DC offset and sub-20 Hz rumble before it is leveled.</li>
-    <li><b>Windows data loading.</b> The stock pre-encode script would not run on Windows until data loading was forced into the main process.</li>
-    <li><b>Gated model on Colab.</b> The model repository is license-gated, so the token is stored as a Colab secret.</li>
-    <li><b>Flash Attention on a T4.</b> It does not run there. I removed it for the small model, which does not need it.</li>
-    <li><b>Plotting backend.</b> The notebook's plotting backend broke the trainer. Setting <code>MPLBACKEND=Agg</code> fixed it.</li>
-    <li><b>Drive uploads.</b> Browser uploads to Drive stalled near 10 MB, so the data went up in 9 MB parts.</li>
-    <li><b>Kaggle.</b> A notebook I submitted earlier for the September data never left the queue. No result from that lane.</li>
-  </ul>
-
-  <h3 class="h3">What I have learned so far</h3>
-  <div class="learn">
-    <div><b>One GPU was not enough</b><p>I started on the local card. Then I moved runs to Google Colab. Then I rented GPUs on Hugging Face so everything could train at the same time.</p><time datetime="2026-12-01T21:36">Noted Dec 1, 9:36 PM</time></div>
-    <div><b>Clean the audio first</b><p>DC offset in the source broke the first files. A mastering habit turned out to be a training requirement.</p><time datetime="2026-12-01T21:36">Noted Dec 1, 9:36 PM</time></div>
-    <div><b>IDM is hard material</b><p>This genre is not easy for a model to reproduce, because so much of it is sound design. That is what makes it interesting to try.</p><time datetime="2026-12-01T21:36">Noted Dec 1, 9:36 PM</time></div>
-  </div>
-  <div class="note" id="listening-2026-12-02" data-section="listening-note-2026-12-02">
-    <p class="h4">Listening notes: what the overnight runs taught me</p>
-    <p class="bd">Every overnight run finished. Having listened to the clips, I can say the training did not succeed for some of the music, and the cause is the material itself.</p>
-    <ul class="ul">
-      <li><b>A wide-ranging moniker blurs together.</b> Transelectronic Theory covers a huge variety of styles. When a moniker's library spans that much, the model tries to blend all of it at once, and the output stops sounding like that artist.</li>
-      <li><b>Similar captions produce similar sound.</b> Even when I trained on individual songs, the descriptions were not different enough from song to song for the model to file them separately. Everything came out as mush.</li>
-    </ul>
-    <p class="bd">What I am doing now, still in progress:</p>
-    <ul class="ul">
-      <li>Training on a single Transelectronic Theory song, to see what one focused target can do.</li>
-      <li>Writing more distinct descriptions and tags for each song, so each one trains as its own thing.</li>
-      <li>Retraining a few runs and re-rendering clips on the PC.</li>
-    </ul>
-    <p class="bd">I am aiming to have the results on this page by 6:00 PM Mountain tonight.</p>
-    <time datetime="2026-12-02T14:18-07:00">Noted Dec 2, 2:18 PM Mountain. Ongoing.</time>
-  </div>
-  <div class="note" id="closing-2026-12-02" data-section="closing-verdict-2026-12-02">
-    <p class="h4">Closing verdict: where the experiment landed</p>
-    <p class="bd">I listened to every clip from December 2, including the one-album runs and the re-renders on the finished model. My verdict: "The training made stuff that sounds like my music. It's got the tonality, it's got the pitch. The stuff that I do is very minimal and complex and simple changes over time. And it's just not what these models are designed to do. They're designed to do something completely else. So I don't think that this is a fail."</p>
-    <p class="bd">Doing it right would take a lot more training and a lot more tagging, with every song tagged exactly right. My estimate is another week and a half of work to get something that sounds really good. There is not time for that before the application deadline, so this closes the experiment for now.</p>
-    <p class="bd">What I learned:</p>
-    <ul class="ul">
-      <li><b>One home GPU is not enough.</b> The 12 GB RTX 3060 could only train the small model. The Medium model needed rented cloud GPUs (A10G and L40S).</li>
-      <li><b>The dataset has to be very specific.</b> Mixing albums confused the model, and inside one album the songs need tags that tell them apart.</li>
-      <li><b>The captions were too alike.</b> In 20 of 21 Forgotten Science captions, everything except the song number and the section timings was identical. The model had almost nothing to tell the songs apart.</li>
-      <li><b>The smearing comes from generation, not the encoder.</b> Two real tracks encoded and decoded with no generation kept their highs and transients, by measurement.</li>
-      <li><b>Render length matters.</b> Training used each song's real length, but every full-length clip was rendered at 6:20, even for albums whose songs run 2 to 4 minutes. That likely adds to the loopy sound.</li>
-      <li><b>Hardware choice matters.</b> The L40S trained at about 1.2 seconds per step against about 2.7 on the A10G. Launching the same run on three card types and keeping whichever started first got a machine sooner at no extra cost, since a waiting job is not billed.</li>
-    </ul>
-    <p class="bd">What I would try next, given time:</p>
-    <ul class="ul">
-      <li>Better labeling, song by song.</li>
-      <li>Cutting each song into its real parts (intro, groove, break and so on) and training on those.</li>
-      <li>Shorter songs. My music gets in and gets out, and many songs run 2 to 3 minutes.</li>
-      <li>Training on stems, tagged as the bass of a song, the drums of a song and so on, plus the full mix, so the model learns what makes up a song.</li>
-    </ul>
-    <p class="bd">Two last tests were still running at the close, and neither has been heard:</p>
-    <ul class="ul">
-      <li>Forgotten Science with measured tags for each song.</li>
-      <li>One song, one tag: "Downtime in the Hangar" by Isomer Transition, trained alone and rendered at its own length of 5:17. If the model can reproduce it, the problem is the tagging and the data, not the model.</li>
-    </ul>
-    <p class="bd">Cloud spend across December 1 and 2 was roughly $80 to $85, estimated from job hours.</p>
-    <time datetime="2026-12-02T16:45-07:00">Noted Dec 2, 4:45 PM Mountain.</time>
-  </div>
-  <p class="bd" style="margin-top:16px">What I am testing now: I fed it several of my records. Some albums are very close to each other and some are not. They share a style, with different variants inside it. I want to hear how well the model tells them apart.</p>
-
-  <h3 class="h3">What the finished runs will let me compare</h3>
-  <ul class="ul">
-    <li><b>Small versus Medium</b> on identical clips and captions, for four records.</li>
-    <li><b>Version 1 versus version 2 captions</b> on Forgotten Science, small model.</li>
-    <li><b>The same run on three kinds of hardware:</b> speed and cost.</li>
-    <li><b>Stock model versus adapter</b> for the same prompt and seed, at each checkpoint.</li>
-    <li><b>Record size:</b> from 66 clips (The Shadowlands) up to 381 (Forgotten Science).</li>
-  </ul>
-
-  <h3 class="h3">What I can't tell you yet</h3>
-  <ul class="ul">
-    <li>How any cloud run sounds. The clips are rendered. I have not listened to them.</li>
-    <li>Anything about Medium: speed, cost or sound. The first job was still encoding at 9:50 PM.</li>
-    <li>Why the local <code>f2</code> run stopped.</li>
-    <li>The one verdict I do have is my own, on one local run: the Forgotten Science adapter sounded far better than the September one.</li>
-  </ul>
-
-  <h3 class="h3">Run log</h3>
-  <p class="bd">Times are Mountain, December 1, 2026, taken from the machines' own logs.</p>
-  <ol class="rl">
-    <li><time datetime="2026-12-01T20:22">8:22 PM</time><span>Software power cap set on the local GPU.</span></li>
-    <li><time datetime="2026-12-01T20:23">8:23 PM</time><span>Datasets built for Hardware Excursions and The Shadowlands.</span></li>
-    <li><time datetime="2026-12-01T20:28">8:28 PM</time><span>Dataset built for Mission To Mars.</span></li>
-    <li><time datetime="2026-12-01T20:30">8:30 PM</time><span>Atman: arrangement pass over the 24-bit masters, then the dataset build.</span></li>
-    <li><time datetime="2026-12-01T20:32">8:32 PM</time><span>Hardware Excursions latents encoded with SAME-S, 3 minutes 26 seconds.</span></li>
-    <li><time datetime="2026-12-01T20:47">8:47 PM</time><span>Colab run started: Forgotten Science, v1 captions, 2,000 steps.</span></li>
-    <li><time datetime="2026-12-01T21:16">9:16 PM</time><span>This page went live.</span></li>
-    <li><time datetime="2026-12-01T21:25">9:25 PM</time><span>Local run <code>f2</code> stopped near step 2,200.</span></li>
-    <li><time datetime="2026-12-01T21:30">9:30 PM</time><span>Four small-model runs launched in parallel on rented A10G GPUs.</span></li>
-    <li><time datetime="2026-12-01T21:43">9:43 PM</time><span>Six Medium-model runs launched, the last by 9:48 PM.</span></li>
-    <li><time datetime="2026-12-01T21:57">9:57 PM</time><span>Hardware Excursions and The Shadowlands small adapters finished, about 17 minutes of training each.</span></li>
-    <li><time datetime="2026-12-02T00:03">12:03 AM, Dec 2</time><span>Medium-model demo clips are in for Mission To Mars and The Shadowlands. Dashboard count: 25 runs, 56 adapter files, 306 demo clips.</span></li>
-    <li><time datetime="2026-12-02T00:07">12:07 AM, Dec 2</time><span>Direction change: next runs train on whole songs, and I will test the optimized adapter option.</span></li>
-    <li><time datetime="2026-12-02T00:20">12:20 AM, Dec 2</time><span>Dashboard count: 26 runs, 75 clip sets, 318 demo clips. A full-length Medium run on my RJ Valeo tracks has launched in the cloud.</span></li>
-    <li><time datetime="2026-12-02T00:49">12:49 AM, Dec 2</time><span>Dashboard count: 27 runs, 9,235 training clips in 75 sets, 354 demo clips. A full-length Medium run on my Isomer Transition tracks finished 500 steps in the cloud.</span></li>
-    <li><time datetime="2026-12-02T01:06">1:06 AM, Dec 2</time><span>Dashboard count: 29 runs, 422 demo clips. Another full-length Medium run has launched in the cloud; no clips from it yet.</span></li>
-    <li><time datetime="2026-12-02T01:26">1:26 AM, Dec 2</time><span>Dashboard count: 30 runs, 456 demo clips. One more full-length Medium run has launched in the cloud, on my Isomer Transition tracks with the newer captions; no clips from it yet.</span></li>
-    <li><time datetime="2026-12-02T01:43">1:43 AM, Dec 2</time><span>Dashboard count: 30 runs, 9,563 training clips in 81 sets, 471 demo clips. Six new clip sets have been cut since the last count.</span></li>
-    <li><time datetime="2026-12-02T02:00">2:00 AM, Dec 2</time><span>Dashboard count: 35 runs, 491 demo clips. Five more runs are on the board, and another full-length Medium run has finished in the cloud.</span></li>
-    <li><time datetime="2026-12-02T02:17">2:17 AM, Dec 2</time><span>Dashboard count: 36 runs, 491 demo clips. One more full-length Medium run has launched in the cloud, on a re-trimmed set with the newer captions; no clips from it yet.</span></li>
-    <li><time datetime="2026-12-02T02:34">2:34 AM, Dec 2</time><span>Dashboard count: 36 runs, 500 demo clips. Nine more demo clips have come in since the last count.</span></li>
-    <li><time datetime="2026-12-02T02:51">2:51 AM, Dec 2</time><span>Dashboard count: 36 runs, 510 demo clips. Ten more demo clips have come in since the last count.</span></li>
-    <li><time datetime="2026-12-02T03:08">3:08 AM, Dec 2</time><span>Dashboard count: 36 runs, 521 demo clips. Eleven more demo clips have come in since the last count.</span></li>
-    <li><time datetime="2026-12-02T03:24">3:24 AM, Dec 2</time><span>Dashboard count: 36 runs, 570 demo clips. A full-length Medium run on my RJ Valeo tracks, re-trimmed and with the newer captions, has finished in the cloud.</span></li>
-    <li><time datetime="2026-12-02T03:41">3:41 AM, Dec 2</time><span>Dashboard count: 36 runs, 150 adapter files (up from 56), 574 demo clips. The adapter files from the cloud runs have been copied down, and one full-length Medium run shows 1,500 of 1,500 steps.</span></li>
-    <li><time datetime="2026-12-02T03:58">3:58 AM, Dec 2</time><span>Dashboard count: 36 runs, 150 adapter files, 583 demo clips. The 1,500-step full-length Medium run is now marked finished in the cloud.</span></li>
-    <li><time datetime="2026-12-02T12:38">12:38 PM, Dec 2</time><span>Dashboard count: 36 runs, 9,584 training clips in 82 sets. One new clip set of 21 clips has been cut since the last count.</span></li>
-    <li><time datetime="2026-12-02T14:18">2:18 PM, Dec 2</time><span>Listening notes posted. Retraining with more distinct song descriptions and tags, plus a single-song Transelectronic Theory run.</span></li>
-    <li><time datetime="2026-12-02T14:52">2:52 PM, Dec 2</time><span>Dashboard count: 37 runs, 617 demo clips (up 34). A new small-model run has launched in the cloud; no clips from it yet.</span></li>
-    <li><time datetime="2026-12-02T15:10">3:10 PM, Dec 2</time><span>Dashboard count: 38 runs, 635 demo clips (up 18). A full-length run on Forgotten Science, trained on a rented L40S GPU, has finished in the cloud.</span></li>
-    <li><time datetime="2026-12-02T16:18">4:18 PM, Dec 2</time><span>Dashboard count: 9,605 training clips in 83 sets. One new clip set of 21 clips has been cut since the last count.</span></li>
-    <li><time datetime="2026-12-02T16:45">4:45 PM, Dec 2</time><span>Closing verdict posted. Two last tests still running: per-song tags on Forgotten Science, and one song with one tag.</span></li>
+<section id="journey" data-section="journey"><div class="w">
+  <h2>How it went</h2>
+  <p class="sub">Six tries, in order. Each one changed what I did next.</p>
+  <ol class="bl-steps">
+    <li><div class="bl-t"><b>Tried</b><p>Stems and single sounds from my album September, on the small model, on my home PC.</p></div><div class="bl-r"><b>Heard</b><p class="q">"Absolutely horrible."</p><p>Some source files carried DC offset and rumble below 20 Hz, and the model learned it. The set also held too many kinds of sound.</p><p class="l">Lesson: train on finished songs, and clean the audio first.</p></div></li>
+    <li><div class="bl-t"><b>Tried</b><p>One album of finished songs, Forgotten Science, with one caption for every clip.</p></div><div class="bl-r"><b>Heard</b><p class="q">"It sounds kind of like all of those different songs at once… a million times better."</p><p class="l">Lesson: finished songs work. The model needs a way to tell them apart.</p></div></li>
+    <li><div class="bl-t"><b>Tried</b><p>Six albums on the larger Medium model, one adapter per album, trained on rented cloud GPUs.</p></div><div class="bl-r"><b>Heard</b><p class="q">"These medium ones are kind of scary how good they are."</p><p class="l">Lesson: Medium is worth it. The small model is not.</p></div></li>
+    <li><div class="bl-t"><b>Tried</b><p>Full-length songs generated from an adapter trained on 30-second clips.</p></div><div class="bl-r"><b>Heard</b><p class="q">"It just sounds loopy. There's no real changes."</p><p class="l">Lesson: to learn how a song is built, it has to hear whole songs.</p></div></li>
+    <li><div class="bl-t"><b>Tried</b><p>Twelve full-length runs overnight, one adapter per artist name, on whole songs with section-by-section labels.</p></div><div class="bl-r"><b>Heard</b><p class="q">"Everything trained, but nothing really sounds good."</p><p>Each artist name spans too many styles, so the model blended them. And 20 of 21 song captions on one album were identical apart from the song number.</p><p class="l">Lesson: the data has to be specific, and every song needs words that set it apart.</p></div></li>
+    <li><div class="bl-t"><b>Tried</b><p>One album only, full songs, and a check of where the smearing comes from.</p></div><div class="bl-r"><b>Heard</b><p class="q">"Smeared and slurry… all transients."</p><p>The audio encoder keeps the highs and transients, by measurement, so the smearing comes from generation. And every clip was rendered at 6:20, when my songs run 2 to 4 minutes.</p><p class="l">Lesson: render at the songs' real length.</p></div></li>
   </ol>
-  <p class="note">This is my first week training adapters, and I would rather show you real first runs than a polished story. I come at it as a mastering engineer: I know what these records should sound like, so I can hear exactly what the model keeps and what it loses.</p>
 </div></section>
+
+<section id="learned" data-section="learned"><div class="w">
+  <h2>What I learned</h2>
+  <div class="fx">
+    <div><h3>The captions matter as much as the audio</h3><p>In 20 of 21 Forgotten Science captions, everything except the song number and the section timings was identical. The model had almost nothing to tell the songs apart, and that is what it gave back.</p></div>
+    <div><h3>Narrow beats broad</h3><p>One adapter per album sounded like the album. One adapter per artist name, across three to five albums of different styles, blended them into something that sounded like no one.</p></div>
+    <div><h3>Song structure needs whole songs</h3><p>Thirty-second clips never show an intro, a breakdown and an ending together. Trained on them, the model loops. Trained on whole songs, it at least writes changes and endings.</p></div>
+    <div><h3>The smearing comes from generation</h3><p>I encoded and decoded two real tracks with no generation at all. The highs and the transients came through unchanged, by measurement. So the smearing is in what the model generates, not in the audio encoder.</p></div>
+    <div><h3>Render at the song's real length</h3><p>Training used each song's real length, but every full-length clip was rendered at the Medium model's limit of 6:20. My songs run 2 to 4 minutes, so the model had to fill time with shapes it learned shorter.</p></div>
+    <div><h3>Clean audio is a training requirement</h3><p>DC offset in a handful of source files broke the first adapters. A mastering habit turned out to matter as much to a model as to a listener.</p></div>
+    <div><h3>One home GPU is a starting point</h3><p>My 12 GB RTX 3060 trained the small model. The Medium model needed rented 24 GB and 48 GB cards. The home PC was still the right place to prepare the data, write the labels and judge the results by ear.</p></div>
+    <div><h3>Card choice changes the day</h3><p>An L40S trained full songs at about 1.2 seconds per step against about 2.7 on an A10G. Launching the same job on three card types and keeping whichever started first got a machine sooner at no extra cost, because a waiting job is not billed.</p></div>
+  </div>
+
+  <h3 class="bl-h">What I would do with another week and a half</h3>
+  <div class="bl-next">
+    <ul>
+      <li>Tag every song on its own, with distinct words for its bass, drums, instruments and effects.</li>
+      <li>Cut each song into its real parts (intro, groove, break, outro) and train on those.</li>
+      <li>Start with shorter songs. Mine get in and get out, and many run 2 to 3 minutes.</li>
+      <li>Train on stems as well as the full mix, tagged as the bass of a song, the drums of a song and so on, so the model learns what makes up a song.</li>
+    </ul>
+    <p class="bl-open">Two tests were still running when I closed the experiment, and I have not heard them yet. One trains Forgotten Science with measured tags for each song. The other trains a single song, "Downtime in the Hangar", on a single tag and renders it at its own length of 5:17. If the model can reproduce that one song, the problem is the data, not the model.</p>
+  </div>
+</div></section>
+
+<section id="method" data-section="method"><div class="w">
+  <h2>The method</h2>
+  <p class="sub">For anyone who wants to check the work or repeat it.</p>
+
+  <h3 class="h4">The model</h3>
+  <p class="bd">Stable Audio 3, from Stability AI's public repository, pinned to commit <code>4007b6f</code> on Python 3.10. I used both sizes so I could compare them on the same material.</p>
+  <div class="tw"><table>
+    <tr><th></th><th>Small (<code>small-music</code>)</th><th>Medium (<code>medium</code>)</th></tr>
+    <tr><td>Longest output</td><td>2 minutes</td><td>6 minutes 20 seconds</td></tr>
+    <tr><td>Audio encoder</td><td>SAME-S</td><td>SAME-L</td></tr>
+    <tr><td>Needs Flash Attention</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Training memory, Stability's figure</td><td>About 2.5 GB</td><td>About 6.5 GB</td></tr>
+  </table></div>
+  <ul class="ul">
+    <li><b>Adapter.</b> Stability's <code>scripts/train_lora.py</code> with its defaults: rank 16, adapter type <code>dora-rows</code>, learning rate 1e-4, batch size 1. Base weights stay frozen.</li>
+    <li><b>Training base.</b> Adapters train on the <code>-base</code> checkpoints. The renders I settled on: <code>medium-base</code>, 50 steps, guidance 7, adapter strength 1.0. I compared 100%, 85%, 70% and 50% strength by ear, and 100% was sharper with more definition.</li>
+    <li><b>Pre-encoding.</b> Every clip goes through the audio encoder once and is stored as latents, so training never touches audio and captions can be rewritten without encoding again.</li>
+  </ul>
+
+  <h3 class="h4">The music</h3>
+  <p class="bd">My own finished masters, under three names:</p>
+  <ul class="ul">
+    <li><b>Isomer Transition:</b> Forgotten Science, Orbits Decaying, The Hardware Excursions, The Shadowlands, Mission To Mars.</li>
+    <li><b>RJ Valeo:</b> September, Atman, Diaspora.</li>
+    <li><b>Transelectronic Theory:</b> Devolution and Intimation version Five, Basement Tapes, Electronic Ethics.</li>
+  </ul>
+  <p class="bd">Every track is cleaned of DC offset and rumble below 20 Hz, then brought to an even average level of -18 dBFS without clipping. The first sets cut each track into 30-second windows that overlap by half. The later sets use whole songs up to 6:20, the Medium model's limit. Seventeen tracks that ran just over it had a few seconds lifted from the middle with a matched crossfade, so the intro and the ending stay. About 10% of every set is held out.</p>
+
+  <h3 class="h4">The captions</h3>
+  <p class="bd">Each caption carries an invented tag for the artist, the album and the song, fields the stock model already understands (track type, genre, instruments), the song title, and words for the arrangement measured from the audio. The later sets read each song's sections from its spectrogram and write them out with times:</p>
+  <p class="cap">0:00 drums, bass, percussion, pads and synth; 0:34 short break then hats in, pulsing pattern in, full groove; 1:12 denser on top, high synth layer in; 2:54 pads out, darker; 3:22 short break then pads back; 6:28 outro, drums out</p>
+  <p class="bd">That is "Dark Star" from The Shadowlands. The structure was detailed. The words describing the sound were not: on most albums every song got the same style words, and that is the gap the next round has to close.</p>
+
+  <h3 class="h4">Hardware, speed and cost</h3>
+  <div class="tw"><table>
+    <tr><th>Card</th><th>What ran on it</th><th>Seconds per step</th><th>Cost</th></tr>
+    <tr><td>RTX 3060, 12 GB (my PC)</td><td>Small model, 30-second clips</td><td>About 1.2</td><td>Free, one run at a time</td></tr>
+    <tr><td>Tesla T4 (Colab free tier)</td><td>Small model, 30-second clips</td><td>About 1.45</td><td>Free, one session at a time</td></tr>
+    <tr><td>A10G, 24 GB (rented)</td><td>Small model, 30-second clips</td><td>0.67</td><td>About $0.32 for a 1,500-step adapter</td></tr>
+    <tr><td>A10G, 24 GB (rented)</td><td>Medium model, 30-second clips</td><td>About 1.35</td><td>About $1.08 for a 1,500-step adapter</td></tr>
+    <tr><td>A10G, 24 GB (rented)</td><td>Medium model, whole songs</td><td>About 2.7</td><td>About $2 to $2.50 a run</td></tr>
+    <tr><td>L40S, 48 GB (rented)</td><td>Medium model, whole songs</td><td>About 1.2</td><td>$1.80 an hour</td></tr>
+  </table></div>
+  <p class="bd">Rented GPUs came from Hugging Face Jobs. Total cloud spend across the two days was roughly $80 to $85, estimated from job hours.</p>
+
+  <h3 class="h4">The dashboard I built to watch it</h3>
+  <p class="bd">A page on the training PC reads the folders on disk every few seconds, so I could see the whole pipeline and play every clip side by side: no adapter, then the adapter at each strength, in fast and slow renders. Final count: 38 training runs, 9,605 training clips in 83 sets, 150 adapter files and 635 demo clips.</p>
+  <div class="dshots">
+    <figure><img src="img/dash-overview-2026-12-02-0002.jpg" alt="The training dashboard overview: pipeline counts, graphics card state and the latest run" loading="lazy"><figcaption>The pipeline overview, December 2, 12:02 AM Mountain.</figcaption></figure>
+    <figure><img src="img/dash-clips-2026-12-02-0003.jpg" alt="The demo clips page: for each prompt, the stock model and the adapter at several strengths, in fast and slow renders" loading="lazy"><figcaption>Demo clips for Mission To Mars on the Medium model, stock against adapter.</figcaption></figure>
+    <figure><img src="img/gpu-log-2026-12-01-2117.jpg" alt="One hour of GPU load, GPU memory, power and temperature on the training PC" loading="lazy"><figcaption>One hour of the RTX 3060 training, from the PC Controller I built.</figcaption></figure>
+  </div>
+
+  <h3 class="h4">What broke, and what fixed it</h3>
+  <ul class="ul">
+    <li><b>DC offset.</b> It broke the first adapters. Every file is now cleaned before it is leveled.</li>
+    <li><b>Windows data loading.</b> The stock pre-encode script would not run on Windows until data loading was forced into the main process.</li>
+    <li><b>Jobs dying overnight.</b> A desktop app update closed everything it had started, and later I closed the jobs' console windows myself. Jobs now run hidden and resume from their last checkpoint.</li>
+    <li><b>Flash Attention on a T4.</b> It does not run there, so the small model ran without it.</li>
+    <li><b>Gated model on Colab.</b> The model repository is license-gated, so the token is stored as a Colab secret.</li>
+    <li><b>Drive uploads.</b> Browser uploads stalled near 10 MB, so the data went up in 9 MB parts.</li>
+    <li><b>Kaggle.</b> The notebook never left the queue. I dropped that lane.</li>
+  </ul>
+
+  <a class="bl-wip" href="in-progress/" data-ga="method-in-progress"><span>The full working notes, with the run log and every timestamp</span><i>See what it looked like while it was in progress →</i></a>
+</div></section>
+
 
 <section id="tools" data-section="tools"><div class="w">
   <h2>Tools I built because I wanted them</h2>
@@ -510,7 +356,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
   <img src="img/deforum.jpg" alt="A frame from the Deforum video for When Things Weren't So Complicated, from Atman" loading="lazy">
 </div></section>
 
-<div class="w"><footer>Richard J. Valeo, Georgetown, Colorado. Made for the Creative team at Stability AI. Not affiliated with Stability AI.</footer></div>
+<div class="w"><footer>Richard J. Valeo, Georgetown, Colorado. Made for the Creative team at Stability AI. Not affiliated with Stability AI. <a href="in-progress/" data-ga="footer-in-progress" style="color:var(--acc)">The working notes</a>.</footer></div>
 <script>
 document.addEventListener("click",function(e){var a=e.target.closest("[data-ga]");if(a&&window.gtag){var s=a.closest("[data-section]");gtag("event","ui_click",{control:a.getAttribute("data-ga"),section:s?s.getAttribute("data-section"):"top"})}});
 if("IntersectionObserver" in window){var seen={},io=new IntersectionObserver(function(es){es.forEach(function(x){var n=x.target.getAttribute("data-section");if(x.isIntersecting&&!seen[n]){seen[n]=1;if(window.gtag)gtag("event","view_section",{section:n})}})},{threshold:.35});document.querySelectorAll("[data-section]").forEach(function(s){io.observe(s)})}
