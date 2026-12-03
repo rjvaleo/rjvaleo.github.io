@@ -129,6 +129,7 @@ td:first-child{font-weight:620}
 #next{padding-top:72px}
 @media(max-width:820px){.nplan{grid-template-columns:1fr}}
 .clips{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.clips-h{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.08em;color:var(--ok);margin-bottom:6px}.clip{padding:6px 0}.clip span{display:block;font-size:14.5px;color:#d5d9e4;margin-bottom:4px}.clip audio{width:100%;height:34px}.rec .clips{padding:12px 0 0}.rec .clip{padding:6px 0}.rec .clips-h{color:var(--ok);padding:0}
+.res{margin-top:26px;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:22px 24px}.res h3{font-size:24px;color:#fff}.res h3 span{font-family:IT,system-ui,sans-serif;font-weight:400;font-size:15px;color:var(--muted);margin-left:8px}.res-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;margin-top:10px}.res-pl{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;letter-spacing:.04em;color:var(--acc);margin:6px 0 2px}.res .clip.pick span{color:var(--ok);font-weight:700}.res .clip em{font-style:normal;font-weight:400;color:var(--muted);margin-left:6px}.res .clip.pick em{color:var(--ok)}#results{padding-top:72px}@media(max-width:820px){.res-g{grid-template-columns:1fr}}
 .h3{font-size:28px;margin:46px 0 10px}.h4{font-family:BG;font-weight:680;font-stretch:90%;font-size:20px;margin:26px 0 4px;color:#fff}.bd{color:#c9cedb;max-width:54em;margin-top:8px}.bd code,.tw code,.ul code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:#1b2030;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#c9d0ff}.tw{overflow-x:auto;margin-top:12px}.tw table{margin-top:0;min-width:640px}.ul{margin:10px 0 0 0;list-style:none;max-width:54em}.ul li{position:relative;padding:5px 0 5px 18px;color:#c9cedb}.ul li:before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--acc)}.cap{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.55;background:#0e1118;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:#c9d0ff;margin-top:12px;max-width:54em;overflow-wrap:anywhere}.st.d{background:rgba(143,157,255,.16);color:var(--acc)}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;align-items:start}.shots img{border-radius:12px;border:1px solid var(--line);height:auto}.shots figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}@media(max-width:900px){.shots{grid-template-columns:1fr}}
 .note{margin-top:22px;background:var(--surf);border:1px solid var(--line);border-left:3px solid var(--wt);border-radius:10px;padding:16px 18px;color:#d5d9e4;max-width:52em}
@@ -160,7 +161,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 <div class="w">
   <div class="top">
     <b><i></i>Richard J. Valeo</b>
-    <nav><a href="#bluf" data-ga="nav-verdict">Verdict</a><a href="#journey" data-ga="nav-journey">How it went</a><a href="#listen" data-ga="nav-listen">Listen</a><a href="#next" data-ga="nav-next">Next</a><a href="#method" data-ga="nav-method">Method</a><a href="#tools" data-ga="nav-tools">Tools</a><a href="#catalog" data-ga="nav-catalog">Catalog</a><a href="mailto:rjvaleo@gmail.com?subject=Creative%20Technologist%2C%20Audio" data-ga="nav-email">rjvaleo@gmail.com</a></nav>
+    <nav><a href="#bluf" data-ga="nav-verdict">Verdict</a><a href="#results" data-ga="nav-results">Hear it</a><a href="#journey" data-ga="nav-journey">How it went</a><a href="#listen" data-ga="nav-listen">Listen</a><a href="#next" data-ga="nav-next">Next</a><a href="#method" data-ga="nav-method">Method</a><a href="#tools" data-ga="nav-tools">Tools</a><a href="#catalog" data-ga="nav-catalog">Catalog</a><a href="mailto:rjvaleo@gmail.com?subject=Creative%20Technologist%2C%20Audio" data-ga="nav-email">rjvaleo@gmail.com</a></nav>
   </div>
 
   <header class="hero" data-section="hero">
@@ -196,6 +197,59 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
   </div>
   <a class="bl-wip" href="in-progress/" data-ga="bluf-in-progress"><span>See what it looked like while it was in progress</span><i>The working notes, December 1 to 2 →</i></a>
 </div></section>
+
+<section id="results" data-section="results"><div class="w">
+  <h2>Hear the results</h2>
+  <p class="sub">The best results: the Medium model, one adapter per album, trained on 30-second clips. Each prompt is rendered at several adapter strengths, 50 steps unless noted, seed 11, next to the same prompt with no adapter. My pick is the 70% render.</p>
+  <div class="res"><h3>Shadowlands <span>Isomer Transition</span></h3><div class="res-g">
+<div class="res-p"><p class="res-pl">Prompt: Dark Star, opening</p>
+<div class="clip pick"><span>Adapter at 70% <em>My pick</em></span><audio controls preload="none" data-ga="res-shadowlands__prompt-dark-star-opening__a-adapter-70pct-50step" src="audio/results/shadowlands__prompt-dark-star-opening__a-adapter-70pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 85%</span><audio controls preload="none" data-ga="res-shadowlands__prompt-dark-star-opening__b-adapter-85pct-50step" src="audio/results/shadowlands__prompt-dark-star-opening__b-adapter-85pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 100%</span><audio controls preload="none" data-ga="res-shadowlands__prompt-dark-star-opening__c-adapter-100pct-50step" src="audio/results/shadowlands__prompt-dark-star-opening__c-adapter-100pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 100%, fast 8-step render</span><audio controls preload="none" data-ga="res-shadowlands__prompt-dark-star-opening__d-adapter-100pct-8step" src="audio/results/shadowlands__prompt-dark-star-opening__d-adapter-100pct-8step.mp3"></audio></div>
+<div class="clip"><span>No adapter <em>Stable Audio 3 on its own</em></span><audio controls preload="none" data-ga="res-shadowlands__prompt-dark-star-opening__e-no-adapter" src="audio/results/shadowlands__prompt-dark-star-opening__e-no-adapter.mp3"></audio></div>
+</div>
+<div class="res-p"><p class="res-pl">Prompt: Heavy Water, middle</p>
+<div class="clip pick"><span>Adapter at 70% <em>My pick</em></span><audio controls preload="none" data-ga="res-shadowlands__prompt-heavy-water-middle__a-adapter-70pct-50step" src="audio/results/shadowlands__prompt-heavy-water-middle__a-adapter-70pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 85%</span><audio controls preload="none" data-ga="res-shadowlands__prompt-heavy-water-middle__b-adapter-85pct-50step" src="audio/results/shadowlands__prompt-heavy-water-middle__b-adapter-85pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 100%</span><audio controls preload="none" data-ga="res-shadowlands__prompt-heavy-water-middle__c-adapter-100pct-50step" src="audio/results/shadowlands__prompt-heavy-water-middle__c-adapter-100pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 100%, fast 8-step render</span><audio controls preload="none" data-ga="res-shadowlands__prompt-heavy-water-middle__d-adapter-100pct-8step" src="audio/results/shadowlands__prompt-heavy-water-middle__d-adapter-100pct-8step.mp3"></audio></div>
+<div class="clip"><span>No adapter <em>Stable Audio 3 on its own</em></span><audio controls preload="none" data-ga="res-shadowlands__prompt-heavy-water-middle__e-no-adapter" src="audio/results/shadowlands__prompt-heavy-water-middle__e-no-adapter.mp3"></audio></div>
+</div>
+</div></div>
+  <div class="res"><h3>Mission To Mars <span>Isomer Transition</span></h3><div class="res-g">
+<div class="res-p"><p class="res-pl">Prompt: Deep in Space, opening</p>
+<div class="clip pick"><span>Adapter at 70% <em>My pick</em></span><audio controls preload="none" data-ga="res-mission-to-mars__prompt-deep-in-space-opening__a-adapter-70pct-50step" src="audio/results/mission-to-mars__prompt-deep-in-space-opening__a-adapter-70pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 85%</span><audio controls preload="none" data-ga="res-mission-to-mars__prompt-deep-in-space-opening__b-adapter-85pct-50step" src="audio/results/mission-to-mars__prompt-deep-in-space-opening__b-adapter-85pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 100%</span><audio controls preload="none" data-ga="res-mission-to-mars__prompt-deep-in-space-opening__c-adapter-100pct-50step" src="audio/results/mission-to-mars__prompt-deep-in-space-opening__c-adapter-100pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 100%, fast 8-step render</span><audio controls preload="none" data-ga="res-mission-to-mars__prompt-deep-in-space-opening__d-adapter-100pct-8step" src="audio/results/mission-to-mars__prompt-deep-in-space-opening__d-adapter-100pct-8step.mp3"></audio></div>
+<div class="clip"><span>No adapter <em>Stable Audio 3 on its own</em></span><audio controls preload="none" data-ga="res-mission-to-mars__prompt-deep-in-space-opening__e-no-adapter" src="audio/results/mission-to-mars__prompt-deep-in-space-opening__e-no-adapter.mp3"></audio></div>
+</div>
+<div class="res-p"><p class="res-pl">Prompt: Loop Me Through to Control the Mains, middle</p>
+<div class="clip pick"><span>Adapter at 70% <em>My pick</em></span><audio controls preload="none" data-ga="res-mission-to-mars__prompt-track2-middle__a-adapter-70pct-50step" src="audio/results/mission-to-mars__prompt-track2-middle__a-adapter-70pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 85%</span><audio controls preload="none" data-ga="res-mission-to-mars__prompt-track2-middle__b-adapter-85pct-50step" src="audio/results/mission-to-mars__prompt-track2-middle__b-adapter-85pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 100%</span><audio controls preload="none" data-ga="res-mission-to-mars__prompt-track2-middle__c-adapter-100pct-50step" src="audio/results/mission-to-mars__prompt-track2-middle__c-adapter-100pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 100%, fast 8-step render</span><audio controls preload="none" data-ga="res-mission-to-mars__prompt-track2-middle__d-adapter-100pct-8step" src="audio/results/mission-to-mars__prompt-track2-middle__d-adapter-100pct-8step.mp3"></audio></div>
+<div class="clip"><span>No adapter <em>Stable Audio 3 on its own</em></span><audio controls preload="none" data-ga="res-mission-to-mars__prompt-track2-middle__e-no-adapter" src="audio/results/mission-to-mars__prompt-track2-middle__e-no-adapter.mp3"></audio></div>
+</div>
+</div></div>
+  <div class="res"><h3>Atman <span>RJ Valeo</span></h3><div class="res-g">
+<div class="res-p"><p class="res-pl">Prompt: Chasm, opening</p>
+<div class="clip pick"><span>Adapter at 70% <em>My pick</em></span><audio controls preload="none" data-ga="res-atman__prompt-chasm-opening__a-adapter-70pct-50step" src="audio/results/atman__prompt-chasm-opening__a-adapter-70pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 100%</span><audio controls preload="none" data-ga="res-atman__prompt-chasm-opening__c-adapter-100pct-50step" src="audio/results/atman__prompt-chasm-opening__c-adapter-100pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 100%, fast 8-step render</span><audio controls preload="none" data-ga="res-atman__prompt-chasm-opening__d-adapter-100pct-8step" src="audio/results/atman__prompt-chasm-opening__d-adapter-100pct-8step.mp3"></audio></div>
+<div class="clip"><span>No adapter <em>Stable Audio 3 on its own</em></span><audio controls preload="none" data-ga="res-atman__prompt-chasm-opening__e-no-adapter" src="audio/results/atman__prompt-chasm-opening__e-no-adapter.mp3"></audio></div>
+</div>
+<div class="res-p"><p class="res-pl">Prompt: Richter Scale 6, middle</p>
+<div class="clip pick"><span>Adapter at 70% <em>My pick</em></span><audio controls preload="none" data-ga="res-atman__prompt-track5-middle__a-adapter-70pct-50step" src="audio/results/atman__prompt-track5-middle__a-adapter-70pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 100%</span><audio controls preload="none" data-ga="res-atman__prompt-track5-middle__c-adapter-100pct-50step" src="audio/results/atman__prompt-track5-middle__c-adapter-100pct-50step.mp3"></audio></div>
+<div class="clip"><span>Adapter at 100%, fast 8-step render</span><audio controls preload="none" data-ga="res-atman__prompt-track5-middle__d-adapter-100pct-8step" src="audio/results/atman__prompt-track5-middle__d-adapter-100pct-8step.mp3"></audio></div>
+<div class="clip"><span>No adapter <em>Stable Audio 3 on its own</em></span><audio controls preload="none" data-ga="res-atman__prompt-track5-middle__e-no-adapter" src="audio/results/atman__prompt-track5-middle__e-no-adapter.mp3"></audio></div>
+</div>
+</div></div>
+</div></section>
+
+
 
 <section id="listen" data-section="listen"><div class="w">
   <h2>Start with the source</h2>
