@@ -182,7 +182,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
     <p class="bl-vq">"The training made stuff that sounds like my music. It's got the tonality, it's got the pitch. The stuff that I do is very minimal and complex and simple changes over time. And it's just not what these models are designed to do… So I don't think that this is a fail."</p>
   </div>
   <div class="bl-three">
-    <div><b>What worked</b><p>Finished masters on the Medium model. Those clips sounded like my records.</p></div>
+    <div><b>What worked</b><p>Finished masters on the Medium model, one album at a time. Shadowlands, just three tracks, was one of the best results.</p></div>
     <div><b>What didn't</b><p>Whole songs. They came out loopy and smeared, without the slow changes my tracks are built on.</p></div>
     <div><b>Why</b><p>The data. My captions were nearly identical from song to song, so the model could not tell my songs apart.</p></div>
   </div>
@@ -194,7 +194,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
   <p class="sub">Three of the eleven albums the model learned from. I wrote, recorded and mastered all of them. Press play on any one.</p>
   <div class="listen">
     <div class="rec"><iframe title="Atman on Bandcamp" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=1780218974/size=large/bgcol=12151d/linkcol=8f9dff/tracklist=false/artwork=small/transparent=true/"></iframe><div><h3>Atman</h3><p>RJ Valeo, Io Records, 2010. IDM, techno and ambient, recorded in Brooklyn and Atlanta.</p><p style="margin-top:8px"><span class="tag">atmanlp</span></p></div></div>
-    <div class="rec"><iframe title="The Shadowlands on Bandcamp" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=650924771/size=large/bgcol=12151d/linkcol=8f9dff/tracklist=false/artwork=small/transparent=true/"></iframe><div><h3>The Shadowlands</h3><p>Isomer Transition, 2020. Dub techno, recordings from 2003 to 2017.</p><p style="margin-top:8px"><span class="tag">isosl</span></p></div></div>
+    <div class="rec"><iframe title="Shadowlands on Bandcamp" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=650924771/size=large/bgcol=12151d/linkcol=8f9dff/tracklist=false/artwork=small/transparent=true/"></iframe><div><h3>Shadowlands</h3><p>Isomer Transition, 2020. Dub techno, recordings from 2003 to 2017. Just three tracks, and one of the best results in the experiment.</p><p style="margin-top:8px"><span class="tag">isosl</span></p></div></div>
     <div class="rec"><iframe title="Mission To Mars on Bandcamp" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=2753428931/size=large/bgcol=12151d/linkcol=8f9dff/tracklist=false/artwork=small/transparent=true/"></iframe><div><h3>Mission To Mars</h3><p>Isomer Transition, Moodgadget, 2007. Minimal techno.</p><p style="margin-top:8px"><span class="tag">isomm</span></p></div></div>
   </div>
 </div></section>
@@ -216,7 +216,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
   <h2>What I learned</h2>
   <div class="fx">
     <div><h3>The captions matter as much as the audio</h3><p>In 20 of 21 Forgotten Science captions, everything except the song number and the section timings was identical. The model had almost nothing to tell the songs apart, and that is what it gave back.</p></div>
-    <div><h3>Narrow beats broad</h3><p>One adapter per album sounded like the album. One adapter per artist name, across three to five albums of different styles, blended them into something that sounded like no one.</p></div>
+    <div><h3>Narrow beats broad</h3><p>One adapter per album sounded like the album, and Shadowlands, with just three tracks, was one of the best. One adapter per artist name, across three to five albums of different styles, blended them into something that sounded like no one.</p></div>
     <div><h3>Song structure needs whole songs</h3><p>Thirty-second clips never show an intro, a breakdown and an ending together. Trained on them, the model loops. Trained on whole songs, it at least writes changes and endings.</p></div>
     <div><h3>The smearing comes from generation</h3><p>I encoded and decoded two real tracks with no generation at all. The highs and the transients came through unchanged, by measurement. So the smearing is in what the model generates, not in the audio encoder.</p></div>
     <div><h3>Render at the song's real length</h3><p>Training used each song's real length, but every full-length clip was rendered at the Medium model's limit of 6:20. My songs run 2 to 4 minutes, so the model had to fill time with shapes it learned shorter.</p></div>
@@ -259,7 +259,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
   <h3 class="h4">The music</h3>
   <p class="bd">My own finished masters, under three names:</p>
   <ul class="ul">
-    <li><b>Isomer Transition:</b> Forgotten Science, Orbits Decaying, The Hardware Excursions, The Shadowlands, Mission To Mars.</li>
+    <li><b>Isomer Transition:</b> Forgotten Science, Orbits Decaying, The Hardware Excursions, Shadowlands, Mission To Mars.</li>
     <li><b>RJ Valeo:</b> September, Atman, Diaspora.</li>
     <li><b>Transelectronic Theory:</b> Devolution and Intimation version Five, Basement Tapes, Electronic Ethics.</li>
   </ul>
@@ -268,7 +268,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
   <h3 class="h4">The captions</h3>
   <p class="bd">Each caption carries an invented tag for the artist, the album and the song, fields the stock model already understands (track type, genre, instruments), the song title, and words for the arrangement measured from the audio. The later sets read each song's sections from its spectrogram and write them out with times:</p>
   <p class="cap">0:00 drums, bass, percussion, pads and synth; 0:34 short break then hats in, pulsing pattern in, full groove; 1:12 denser on top, high synth layer in; 2:54 pads out, darker; 3:22 short break then pads back; 6:28 outro, drums out</p>
-  <p class="bd">That is "Dark Star" from The Shadowlands. The structure was detailed. The words describing the sound were not: on most albums every song got the same style words, and that is the gap the next round has to close.</p>
+  <p class="bd">That is "Dark Star" from Shadowlands. The structure was detailed. The words describing the sound were not: on most albums every song got the same style words, and that is the gap the next round has to close.</p>
 
   <h3 class="h4">Hardware, speed and cost</h3>
   <div class="tw"><table>
