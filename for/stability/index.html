@@ -121,6 +121,13 @@ td:first-child{font-weight:620}
 .dshots img{border-radius:8px;border:1px solid var(--line)}.dshots figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
 #method .h4{margin-top:40px}
 @media(max-width:820px){.bl-three,.fx,.dshots{grid-template-columns:1fr}}
+.nplan{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
+.nplan>div{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:22px 22px 20px 66px}
+.nplan>div>span{position:absolute;left:22px;top:18px;font-family:BG;font-weight:700;font-size:30px;color:var(--acc);line-height:1}
+.nplan h3{font-size:21px;color:#fff;margin-bottom:6px}.nplan p{font-size:16px;color:#c3c8d6;line-height:1.55;margin-top:6px}
+.nplan .ul li{font-size:15.5px}.nplan code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:#1b2030;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#c9d0ff}
+#next{padding-top:72px}
+@media(max-width:820px){.nplan{grid-template-columns:1fr}}
 .h3{font-size:28px;margin:46px 0 10px}.h4{font-family:BG;font-weight:680;font-stretch:90%;font-size:20px;margin:26px 0 4px;color:#fff}.bd{color:#c9cedb;max-width:54em;margin-top:8px}.bd code,.tw code,.ul code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:#1b2030;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#c9d0ff}.tw{overflow-x:auto;margin-top:12px}.tw table{margin-top:0;min-width:640px}.ul{margin:10px 0 0 0;list-style:none;max-width:54em}.ul li{position:relative;padding:5px 0 5px 18px;color:#c9cedb}.ul li:before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--acc)}.cap{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.55;background:#0e1118;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:#c9d0ff;margin-top:12px;max-width:54em;overflow-wrap:anywhere}.st.d{background:rgba(143,157,255,.16);color:var(--acc)}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;align-items:start}.shots img{border-radius:12px;border:1px solid var(--line);height:auto}.shots figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}@media(max-width:900px){.shots{grid-template-columns:1fr}}
 .note{margin-top:22px;background:var(--surf);border:1px solid var(--line);border-left:3px solid var(--wt);border-radius:10px;padding:16px 18px;color:#d5d9e4;max-width:52em}
@@ -152,7 +159,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
 <div class="w">
   <div class="top">
     <b><i></i>Richard J. Valeo</b>
-    <nav><a href="#bluf" data-ga="nav-verdict">Verdict</a><a href="#journey" data-ga="nav-journey">How it went</a><a href="#listen" data-ga="nav-listen">Listen</a><a href="#method" data-ga="nav-method">Method</a><a href="#tools" data-ga="nav-tools">Tools</a><a href="#catalog" data-ga="nav-catalog">Catalog</a><a href="mailto:rjvaleo@gmail.com?subject=Creative%20Technologist%2C%20Audio" data-ga="nav-email">rjvaleo@gmail.com</a></nav>
+    <nav><a href="#bluf" data-ga="nav-verdict">Verdict</a><a href="#journey" data-ga="nav-journey">How it went</a><a href="#listen" data-ga="nav-listen">Listen</a><a href="#next" data-ga="nav-next">Next</a><a href="#method" data-ga="nav-method">Method</a><a href="#tools" data-ga="nav-tools">Tools</a><a href="#catalog" data-ga="nav-catalog">Catalog</a><a href="mailto:rjvaleo@gmail.com?subject=Creative%20Technologist%2C%20Audio" data-ga="nav-email">rjvaleo@gmail.com</a></nav>
   </div>
 
   <header class="hero" data-section="hero">
@@ -225,16 +232,52 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
     <div><h3>Card choice changes the day</h3><p>An L40S trained full songs at about 1.2 seconds per step against about 2.7 on an A10G. Launching the same job on three card types and keeping whichever started first got a machine sooner at no extra cost, because a waiting job is not billed.</p></div>
   </div>
 
-  <h3 class="bl-h">What I would do with another week and a half</h3>
-  <div class="bl-next">
-    <ul>
-      <li>Tag every song on its own, with distinct words for its bass, drums, instruments and effects.</li>
-      <li>Cut each song into its real parts (intro, groove, break, outro) and train on those.</li>
-      <li>Start with shorter songs. Mine get in and get out, and many run 2 to 3 minutes.</li>
-      <li>Train on stems as well as the full mix, tagged as the bass of a song, the drums of a song and so on, so the model learns what makes up a song.</li>
-    </ul>
-    <p class="bl-open">Two tests were still running when I closed the experiment, and I have not heard them yet. One trains Forgotten Science with measured tags for each song. The other trains a single song, "Downtime in the Hangar", on a single tag and renders it at its own length of 5:17. If the model can reproduce that one song, the problem is the data, not the model.</p>
+  <p class="bl-open" style="margin-top:34px">Two tests were still running when I closed the experiment, and I have not heard them yet. One trains Forgotten Science with measured tags for each song. The other trains a single song, "Downtime in the Hangar", on a single tag and renders it at its own length of 5:17. If the model can reproduce that one song, the problem is the data, not the model.</p>
+</div></section>
+
+<section id="next" data-section="next"><div class="w">
+  <h2>Where I would take it next</h2>
+  <p class="sub">Teach the model what a song is made of, not just what it sounds like.</p>
+
+  <p class="bd">The experiment taught me how the captions work. A caption is the model's only way to tell one piece of audio from another. Tags that are similar but different produce sounds that are similar but different. Tags that are identical produce sounds that blur into one. My captions were nearly identical from song to song, so the model learned one average of my catalog. The fix is to give every song, and every part of every song, words that are as distinct as the audio is.</p>
+
+  <div class="nplan">
+    <div><span>1</span><h3>A sound taxonomy</h3><p>A controlled vocabulary for my music, built by going through each song and naming what is in it. Fixed families, each with a short list of exact values, so "909 hats" never also appears as "909 hi-hats":</p>
+      <ul class="ul">
+        <li><b>Drums:</b> machine (808, 909, Machinedrum, breaks), pattern (four on the floor, broken, half-time), density.</li>
+        <li><b>Bass:</b> about five types (sub, acid, Reese, plucked, FM) and how it moves.</li>
+        <li><b>Synths:</b> pads, stabs, arpeggios, leads, by source and character.</li>
+        <li><b>Effects:</b> tape delay, spring and plate reverb, granular, filter sweeps, bitcrush.</li>
+        <li><b>Melody and harmony:</b> none, simple, complex, chordal.</li>
+        <li><b>Energy and texture:</b> sparse to dense, dark to bright, dry to washed.</li>
+      </ul>
+      <p>Existing tags from my releases give the starting list. Measurements from the audio (tempo, brightness, low end, density) suggest values, and I confirm them by ear, because software cannot reliably tell an 808 from a 909.</p></div>
+    <div><span>2</span><h3>Stems and the full mix, trained together</h3><p>Split each song into drums, bass, synthesizers and sound effects, from my original sessions where they still exist and by source separation where they don't. Each stem becomes its own training example, captioned with the song tag, the stem type and its taxonomy values: "<code>shadowlands_darkstar, stem: bass, bass: sub, moves with the kick</code>". The full mix is trained too, captioned with every part's tags. The model sees each part alone and the parts together, so it can learn which words belong to which sound and how the parts combine.</p></div>
+    <div><span>3</span><h3>A library of single sounds</h3><p>Individual hits, loops and patches from the instruments I actually used, each tagged with the same vocabulary. They anchor the words to clean examples, so "Machinedrum kick" means one specific sound before the model ever hears it inside a dense mix.</p></div>
+    <div><span>4</span><h3>Song structure</h3><p>Every song labeled by its real sections with times (intro, groove, break, outro), read from the spectrogram and checked by ear. I already built this step. Training on the sections, and rendering at each song's real length, gives the model the shape of a track as well as its sound.</p></div>
   </div>
+
+  <h3 class="h4">What that would let me ask for</h3>
+  <p class="cap">a track like Dark Star, sub bass that moves with the kick, Machinedrum hats, tape-delay stabs, sparse, 0:00 intro; 0:40 groove; 2:50 break; 3:30 groove; 5:00 outro</p>
+  <p class="bd">The model generates the whole mix from component tags, so every part stays on the same tempo and grid. Generating stems separately and reassembling them is the harder, later step: separate generations would have to lock to the same tempo, key and timing to line up.</p>
+
+  <h3 class="h4">How I would test it</h3>
+  <div class="tw"><table>
+    <tr><th>Run</th><th>Training data</th><th>What it shows</th></tr>
+    <tr><td>A</td><td>Full mixes with taxonomy captions</td><td>How much distinct captions alone fix</td></tr>
+    <tr><td>B</td><td>A, plus every stem with its own caption</td><td>Whether the model learns parts and follows part tags in a prompt</td></tr>
+    <tr><td>C</td><td>B, plus the single-sound library</td><td>Whether clean examples sharpen the vocabulary</td></tr>
+    <tr><td>D</td><td>C, trained on sections, rendered at real length</td><td>Whether songs develop and end the way mine do</td></tr>
+  </table></div>
+  <p class="bd">Each run is judged the same way: by ear on fixed prompts and seeds, on one album first (Shadowlands, the strongest result so far), with held-out songs to check it generalizes rather than memorizes. A text-and-audio similarity score can check whether a "bass: acid" prompt actually produces acid bass, so the comparison is not only my ears.</p>
+
+  <h3 class="h4">What could go wrong</h3>
+  <ul class="ul">
+    <li><b>Separation artifacts.</b> Stems pulled apart by software carry artifacts the model will learn. Original session stems are better wherever they exist.</li>
+    <li><b>Too few examples.</b> A few dozen songs is a small set. Stems and single sounds multiply the examples without new music, but each one still has to be tagged by hand.</li>
+    <li><b>Caption length.</b> The Medium model reads 256 text tokens. A full taxonomy plus timed sections has to fit, so the vocabulary has to stay tight.</li>
+    <li><b>Tagging is the real work.</b> Every song needs a meticulous pass. That is where most of the week and a half goes.</li>
+  </ul>
 </div></section>
 
 <section id="method" data-section="method"><div class="w">
