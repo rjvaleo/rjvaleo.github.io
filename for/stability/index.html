@@ -189,7 +189,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
     <p class="bl-vq">"The training made stuff that sounds like my music. It's got the tonality, it's got the pitch. The stuff that I do is very minimal and complex and simple changes over time. And it's just not what these models are designed to do… So I don't think that this is a fail."</p>
   </div>
   <div class="bl-three">
-    <div><b>What worked</b><p>Finished masters on the Medium model, one album at a time. Shadowlands, just three tracks, was one of the best results.</p></div>
+    <div><b>What worked</b><p>The Medium model, one album at a time, on 30-second clips with the adapter at 70%. Shadowlands, just three tracks, was one of the best results.</p></div>
     <div><b>What didn't</b><p>Whole songs. They came out loopy and smeared, without the slow changes my tracks are built on.</p></div>
     <div><b>Why</b><p>The data. My captions were nearly identical from song to song, so the model could not tell my songs apart.</p></div>
   </div>
@@ -295,7 +295,7 @@ footer{padding:28px 0 46px;color:var(--muted);font-size:14.5px;border-top:1px so
   </table></div>
   <ul class="ul">
     <li><b>Adapter.</b> Stability's <code>scripts/train_lora.py</code> with its defaults: rank 16, adapter type <code>dora-rows</code>, learning rate 1e-4, batch size 1. Base weights stay frozen.</li>
-    <li><b>Training base.</b> Adapters train on the <code>-base</code> checkpoints. The renders I settled on: <code>medium-base</code>, 50 steps, guidance 7, adapter strength 1.0. I compared 100%, 85%, 70% and 50% strength by ear, and 100% was sharper with more definition.</li>
+    <li><b>Training base.</b> Adapters train on the <code>-base</code> checkpoints. Rendered on <code>medium-base</code>, 50 steps, guidance 7. I compared adapter strength at 100%, 85%, 70% and 50% by ear. On the first night 100% sounded sharper. After listening to everything, the 30-second clips at 70% sounded the best.</li>
     <li><b>Pre-encoding.</b> Every clip goes through the audio encoder once and is stored as latents, so training never touches audio and captions can be rewritten without encoding again.</li>
   </ul>
 
